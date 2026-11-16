@@ -1,0 +1,19 @@
+.agents/skills/mivas-run/scripts/preflight.py
+  s_48134f503030d2::t_fe60353ef31aad 116-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb8768a1af9fe6c665529a8b4868e5962a292422",
+  "prompts": {},
+  "sessions": {
+    "s_48134f503030d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "061f0913-0ff4-4aff-ad29-2d331e9c4bbb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
