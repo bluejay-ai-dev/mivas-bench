@@ -1,0 +1,94 @@
+industries/travel/tool_server.py
+  s_2c8b8d828c93a3::t_cc895ef9df252c 209-210
+  s_2c8b8d828c93a3::t_37257f32fe3860 1152
+  s_2c8b8d828c93a3::t_be7ddea3735aaf 106
+  s_2c8b8d828c93a3::t_fed3099a4a594f 214-215
+  s_2c8b8d828c93a3::t_7a27ea858c3195 149-154
+  s_2c8b8d828c93a3::t_9c168d5f710fe3 1-105,107-148,155-208,211-213,216-1151,1153-4002
+industries/travel/db/schema.sql
+  s_2c8b8d828c93a3::t_100b7d20bcf3c7 1-565
+industries/travel/system-prompts/billing.md
+  s_2c8b8d828c93a3::t_01a2468ef258d7 173-178
+  s_2c8b8d828c93a3::t_3ef4b2b7f07d99 196-199
+  s_2c8b8d828c93a3::t_d8d287a3ea3c56 183-185
+  s_2c8b8d828c93a3::t_126e5980659ff2 179
+  s_2c8b8d828c93a3::t_0a070699758cfd 1-172,180-182,186-195,200-265
+industries/travel/README.md
+  s_2c8b8d828c93a3::t_7eb960b448d12d 93-94,96-104,106-110
+  s_2c8b8d828c93a3::t_480650e711bc0f 187-188
+  s_2c8b8d828c93a3::t_d0db74847571e0 1-92,95,105,111-186,189,191-207
+  s_2c8b8d828c93a3::t_8bb62a97728db7 190
+  s_2c8b8d828c93a3::t_16d9a44584d287 208-271
+runtime/pack_clock.py
+  s_2c8b8d828c93a3::t_fe2cdf0aa2fc1f 138
+  s_2c8b8d828c93a3::t_d59b20cf17d5d6 114-119
+  s_2c8b8d828c93a3::t_105c64baa07a74 13-16,24,26,29
+  s_2c8b8d828c93a3::t_ff9b2adffcd531 64,69-74,81-90
+  s_2c8b8d828c93a3::t_9a63e4f33f4ad5 91-92
+industries/README.md
+  s_2c8b8d828c93a3::t_06b4f0766a55b4 11
+industries/travel/agent_blueprint.json
+  s_2c8b8d828c93a3::t_c2ba89ddd2bebe 1-403
+industries/travel/agent_blueprint.mmd
+  s_2c8b8d828c93a3::t_0f53f80f6f086d 1-31
+industries/travel/db/seed.sql
+  s_2c8b8d828c93a3::t_5e708251faaa9e 1-417
+industries/travel/requirements.txt
+  s_2c8b8d828c93a3::t_43ba91de5eb95a 1-5
+industries/travel/system-prompts/air_car.md
+  s_2c8b8d828c93a3::t_18c91c5bb947b1 1-267
+industries/travel/system-prompts/arrival.md
+  s_2c8b8d828c93a3::t_43f6004d3ee9a5 1-264
+industries/travel/system-prompts/concierge.md
+  s_2c8b8d828c93a3::t_45fde775516b35 1-270
+industries/travel/system-prompts/groups.md
+  s_2c8b8d828c93a3::t_e8b20742c58cfe 1-260
+industries/travel/system-prompts/policy_desk.md
+  s_2c8b8d828c93a3::t_b074a550b99cff 1-261
+industries/travel/system-prompts/stays.md
+  s_2c8b8d828c93a3::t_99364031767c30 1-268
+industries/travel/tools.json
+  s_2c8b8d828c93a3::t_d5975675416776 1-2195
+run.py
+  s_2c8b8d828c93a3::t_192522dc90f07d 432
+scripts/tasks_to_digital_humans.py
+  s_2c8b8d828c93a3::t_5c08c5ea1735d7 409
+tests/test_a5_smoke.py
+  s_2c8b8d828c93a3::t_6615a707d58840 33,241-245
+tests/test_oracle_recipes.py
+  s_2c8b8d828c93a3::t_538c9ab2556b67 62-78
+tests/test_pack_clock.py
+  s_2c8b8d828c93a3::t_ce7ef43f498091 17,63-127
+tests/test_scenario_clock.py
+  s_2c8b8d828c93a3::t_dd2e980e7ddd1d 35
+tests/test_seed_state_contract.py
+  s_2c8b8d828c93a3::t_ed7cf6c6dc23bc 38,146-147,164,181,184-186,198-199
+tests/test_session_tools.py
+  s_2c8b8d828c93a3::t_a9c689a8aac110 35
+tests/test_tool_server.py
+  s_2c8b8d828c93a3::t_6c243a87e637e0 24,136-141,161,675-678
+tests/test_verify_task_run.py
+  s_2c8b8d828c93a3::t_922b97ad951583 924-935
+verifiers/oracle_check.py
+  s_2c8b8d828c93a3::t_2f7de8c5a41039 32
+verifiers/oracle_recipes.py
+  s_2c8b8d828c93a3::t_ef58b4d1a06525 34,42,248-277
+verifiers/verify_task_run.py
+  s_2c8b8d828c93a3::t_3cf1a26dd7200f 64-68,86-95,118-124,142,189-193,317-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a11504551247269ccdd572be9ac31ad272a72cf5",
+  "prompts": {},
+  "sessions": {
+    "s_2c8b8d828c93a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67273225-ed5b-4221-945f-26429ba0ce8a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
