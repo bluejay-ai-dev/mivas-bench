@@ -1,0 +1,25 @@
+scripts/runbook.py
+  s_a6613bf49025f8::t_a4b72442abb83c 90
+voice-agent-harnesses/phonic/README.md
+  s_a6613bf49025f8::t_8ef3736ee9c7f6 6-13
+voice-agent-harnesses/phonic/sts/variants.json
+  s_a6613bf49025f8::t_90d2b416e2e80f 5-8
+voice-agent-harnesses/s2s-model-pricing.json
+  s_a6613bf49025f8::t_a1bba4e128f0b0 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42c9f361cffc9c4c678174d1de103c964287bdeb",
+  "prompts": {},
+  "sessions": {
+    "s_a6613bf49025f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38db2e10-8766-4c5e-950a-8762fb6dcae7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
