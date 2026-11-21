@@ -1,0 +1,78 @@
+industries/recruiting/db/schema.sql
+  s_2c8b8d828c93a3::t_821ca0764572bb 1-506
+industries/recruiting/requirements.txt
+  s_2c8b8d828c93a3::t_6d552519fba4f1 1-5
+industries/recruiting/tool_server.py
+  s_2c8b8d828c93a3::t_a962a0560a8a50 1-4113,4125
+  s_2c8b8d828c93a3::t_a4c1d395092843 4114-4124,4126-4130
+industries/recruiting/README.md
+  s_2c8b8d828c93a3::t_70b083865753dd 1-133,137-139,142,145,149-323,326-339
+  s_2c8b8d828c93a3::t_7c1ec9b4c984e3 134-136,140-141,143-144,146-148
+  s_2c8b8d828c93a3::t_e520d2e02d8d60 324-325
+industries/README.md
+  s_152960648d486a::t_5546dc7a26eb28 12
+industries/recruiting/agent_blueprint.json
+  s_152960648d486a::t_fdd817bdf93cd8 1-320
+industries/recruiting/agent_blueprint.mmd
+  s_152960648d486a::t_6b543c8b7cca2e 1-21
+industries/recruiting/db/seed.sql
+  s_2c8b8d828c93a3::t_6993a6b8fc2cef 1-787
+industries/recruiting/system-prompts/applicant_desk.md
+  s_152960648d486a::t_4bddb5346092b9 1-272
+industries/recruiting/system-prompts/associate_pay.md
+  s_152960648d486a::t_3fc63c95b07ff5 1-272
+industries/recruiting/system-prompts/customer_desk.md
+  s_152960648d486a::t_4b034a37d53298 1-273
+industries/recruiting/system-prompts/dispatch.md
+  s_152960648d486a::t_8e8d7cdff5631b 1-273
+industries/recruiting/system-prompts/front_desk.md
+  s_152960648d486a::t_f54d667ddde317 1-273
+industries/recruiting/tools.json
+  s_152960648d486a::t_73034525cb6666 1-2514
+run.py
+  s_152960648d486a::t_7d536ae28fe73e 433
+scripts/tasks_to_digital_humans.py
+  s_152960648d486a::t_0fa996d5073771 409
+tests/test_a5_smoke.py
+  s_152960648d486a::t_3bfc5091a9ccf9 33,246-250
+tests/test_scenario_clock.py
+  s_152960648d486a::t_3bf903dc41cf14 36
+tests/test_seed_state_contract.py
+  s_152960648d486a::t_e7e43322e9e9c8 38,165
+tests/test_session_tools.py
+  s_152960648d486a::t_c442d928751535 36
+tests/test_tool_server.py
+  s_152960648d486a::t_b39ad09bf8bfd8 24,142-147,168,686-689
+tests/test_verify_task_run.py
+  s_152960648d486a::t_1f04289df3d1e5 926-934
+verifiers/oracle_check.py
+  s_152960648d486a::t_c9fdcc75fad7c6 32
+verifiers/oracle_recipes.py
+  s_152960648d486a::t_92def4d472d39e 276-285,287
+verifiers/verify_task_run.py
+  s_152960648d486a::t_11600d4215ebbd 69-72,100-108,138-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63da0670607d038060e8a0125db7ba4d01287040",
+  "prompts": {},
+  "sessions": {
+    "s_152960648d486a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2810ea56-20bf-4620-9219-7f18446bfcfc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    },
+    "s_2c8b8d828c93a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67273225-ed5b-4221-945f-26429ba0ce8a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
