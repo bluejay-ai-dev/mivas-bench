@@ -72,6 +72,8 @@
     "gpt-live-1":                    0.05,
     "_note_phonic": "Phonic bills one price per conversation minute with no per-token or LLM pass-through charges (phonic.ai/pricing, 2026-10-27): Starter $0.06/min, Pro $0.055/min. Benchmark cost uses the Starter list price. The STS socket reports no usage; billed minutes are GET /v1/conversations/{id} duration_ms, keyed by the trace root attribute phonic.conversation_id.",
     "phonic-1":                      0.06,
+    "_note_hydra": "Smallest AI publishes no Hydra price. Measured on the mivas-bench account credit balance, 2026-12-04: one held 240 s session cost $0.80 and 14 probe sessions (about 6 session minutes) cost $1.17, so about $0.20 per session minute. The console Usage tab lists S2S sessions but no S2S cost rows. Duration minutes are the billing basis.",
+    "hydra-v1.1":                    0.20,
     "grok-voice-latest":             0.08,
     "grok-voice-think-fast-2.0":     0.08,
     "grok-voice-3.0":                0.08,

@@ -129,6 +129,12 @@ __VARIANT_ENV__            - name: MIVAS_MODE
                   optional: true
             - name: ASSEMBLYAI_VOICE
               value: "alba"
+            - name: SMALLEST_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mivas-secrets
+                  key: SMALLEST_API_KEY
+                  optional: true
             - name: TWILIO_WELCOME_GREETING
               value: "__TWILIO_WELCOME_GREETING__"
             - name: DEEPGRAM_API_KEY
