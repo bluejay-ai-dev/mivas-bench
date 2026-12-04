@@ -1,0 +1,170 @@
+tests/test_tool_span_ok.py
+  s_6eabf70ecec095::t_18b46eca1b1e9c 10
+.agents/skills/mivas-run/scripts/preflight.py
+  s_6eabf70ecec095::t_18b46eca1b1e9c 37
+  s_50778e2d419f12::t_ce1dbc1aac083e 36
+voice-agent-harnesses/elevenlabs/adapters/chirp.py
+  s_50778e2d419f12::t_ffafd8712106da 6-7,42,105
+  s_50778e2d419f12::t_f4dd5c047699ee 104
+  s_50778e2d419f12::t_4408375bda5535 1-5,8-41,43-92,97-103,106-278
+  s_50778e2d419f12::t_cc91c6b95f9e8b 93-96
+verifiers/attribution_bundle.py
+  s_50778e2d419f12::t_658766015e3126 40
+voice-agent-harnesses/phonic/sts/variants.json
+  s_6eabf70ecec095::t_0f6fcbff9e0824 1-6
+voice-agent-harnesses/elevenlabs/realtime/variants.json
+  s_50778e2d419f12::t_5eb04654cfe558 1-8
+voice-agent-harnesses/elevenlabs/requirements.txt
+  s_50778e2d419f12::t_5eb04654cfe558 1-6
+scripts/runbook.py
+  s_50778e2d419f12::t_299b6079fa837c 752,754-760
+  s_50778e2d419f12::t_ce1dbc1aac083e 87-88
+  s_6eabf70ecec095::t_18b46eca1b1e9c 89
+  s_6eabf70ecec095::t_8036d138c421dc 77-78
+pyproject.toml
+  s_6eabf70ecec095::t_18b46eca1b1e9c 46
+.gitignore
+  s_c25b448649a2a7::t_eee97d173c1aa7 68-69
+industries/healthcare/tasks/C1-H4/task.json
+  s_6eabf70ecec095::t_ed0587f364c6fa 3
+voice-agent-harnesses/phonic/README.md
+  s_6eabf70ecec095::t_d1658e62284e25 15-18
+  s_6eabf70ecec095::t_1a575aaa2497d8 25-33
+  s_6eabf70ecec095::t_52e54c0cc52282 1-14,19-24,34-46,51-70
+  s_6eabf70ecec095::t_6f52d46dabbb10 47-50
+scripts/bluejay_run_to_csv.py
+  s_6eabf70ecec095::t_f9eb4fcf2e0ff4 1370
+scripts/render_runbook_md.py
+  s_6eabf70ecec095::t_f9eb4fcf2e0ff4 21,25,98-107
+verifiers/verify_task_run.py
+  s_6eabf70ecec095::t_f9eb4fcf2e0ff4 207-209,211,1001,1020
+voice-agent-harnesses/phonic/requirements.txt
+  s_6eabf70ecec095::t_3ee09ba689b9f3 1-6
+industries/customer-support/tasks/T4-E1/task.json
+  s_6eabf70ecec095::t_a009d04cd37bab 16
+RUNBOOK_V3.md
+  s_50778e2d419f12::t_1478e070733cba 137
+  s_50778e2d419f12::t_4fda23b4bb9d0d 79
+  s_50778e2d419f12::t_fd5656d9dfe9fe 82
+  s_50778e2d419f12::t_39d2a2e6eab0fa 126
+  s_50778e2d419f12::t_c70393f4bbbe9a 76-78
+  s_50778e2d419f12::t_155881541ddf44 80
+  s_50778e2d419f12::t_42eb1411e3fdfe 83
+  s_50778e2d419f12::t_3b188ce336deef 123-125
+  s_50778e2d419f12::t_6633fd5aa03fad 127-128
+  s_50778e2d419f12::t_47dd1b64a61775 138-139
+  s_036f9399733ed9::t_20df869957dcc3 3,5,15-16,25-27,41-50,75,85,89-91,99-104,106-107,109,113-115,130-131,133
+voice-agent-harnesses/phonic/adapters/chirp.py
+  s_6eabf70ecec095::t_631ecc20d705a7 183-184,192-195,200
+  s_6eabf70ecec095::t_bc5b6e3fe52907 188-190
+  s_6eabf70ecec095::t_013b68c1aa872d 196-197
+  s_6eabf70ecec095::t_a4ff3a0ba9d2c8 205,211,215-222
+  s_6eabf70ecec095::t_758d737943a509 236-237
+  s_6eabf70ecec095::t_811f140391c0a0 117,213-214
+  s_6eabf70ecec095::t_9d15c6bd5f565b 244-245
+  s_6eabf70ecec095::t_c949a77c925b79 114
+  s_6eabf70ecec095::t_b6ea7a048df628 93-95
+  s_6eabf70ecec095::t_e2f05628cbaebb 6-7
+  s_6eabf70ecec095::t_c346be5dc64542 136-144
+  s_6eabf70ecec095::t_e944e0631d02e4 9-12
+  s_6eabf70ecec095::t_1573c6c3fde0c2 1-5,8,13-92,96-113,115-116,118-135,145-182,185-187,191,198-199,201-204,206-210,212,223-235,238-243,246-301
+tests/test_dockerfiles.py
+  s_6eabf70ecec095::t_18b46eca1b1e9c 15-16
+voice-agent-harnesses/elevenlabs/README.md
+  s_50778e2d419f12::t_96ae2176dd316e 1-73
+voice-agent-harnesses/phonic/harness.py
+  s_6eabf70ecec095::t_009f331e6f4785 47-49
+  s_6eabf70ecec095::t_4665377724de83 326-328
+  s_6eabf70ecec095::t_eaf094ff754abf 105-130,132
+  s_6eabf70ecec095::t_424767451bbd42 153-154,156
+  s_6eabf70ecec095::t_c12ddf635f57b1 175-176
+  s_6eabf70ecec095::t_64c5e5d55355c9 1-46,50-104,131,133-152,155,157-174,177-313,316-324,329-340
+  s_6eabf70ecec095::t_2156e2c47eac74 314-315
+  s_6eabf70ecec095::t_68abbaab4ff769 325
+voice-agent-harnesses/grok/voice/variants.json
+  s_6eabf70ecec095::t_f9eb4fcf2e0ff4 4-6
+tests/test_harness_tool_headers.py
+  s_6eabf70ecec095::t_18b46eca1b1e9c 33,167
+  s_50778e2d419f12::t_c5942accfe92f6 32,168
+  s_6eabf70ecec095::t_9133244458466c 169
+voice-agent-harnesses/phonic/sts/agent.py
+  s_6eabf70ecec095::t_0f6fcbff9e0824 1-40
+scripts/eval_costs.py
+  s_50778e2d419f12::t_5ad52b1a87ecd7 52,65-66
+  s_50778e2d419f12::t_e59b839a646f6b 64
+  s_6eabf70ecec095::t_0712e67bd5e39e 67-68
+voice-agent-harnesses/elevenlabs/realtime/adapters/chirp.py
+  s_50778e2d419f12::t_5eb04654cfe558 1-8
+tests/test_snapshot_coverage.py
+  s_50778e2d419f12::t_c5942accfe92f6 27
+  s_6eabf70ecec095::t_18b46eca1b1e9c 28
+industries/customer-support/tasks/T4-E1-BG/task.json
+  s_6eabf70ecec095::t_a009d04cd37bab 16
+k8s/deployment.yaml
+  s_6eabf70ecec095::t_80b5b264b641ba 180-185
+voice-agent-harnesses/elevenlabs/realtime/agent.py
+  s_50778e2d419f12::t_5eb04654cfe558 1-29
+voice-agent-harnesses/elevenlabs/report.py
+  s_50778e2d419f12::t_1cb53cfda31338 1-501
+run.py
+  s_6eabf70ecec095::t_18b46eca1b1e9c 43,447
+voice-agent-harnesses/phonic/sts/adapters/chirp.py
+  s_6eabf70ecec095::t_0f6fcbff9e0824 1-8
+industries/customer-support/tasks/T4-E1-SIG/task.json
+  s_6eabf70ecec095::t_a009d04cd37bab 16
+voice-agent-harnesses/phonic/sts/Dockerfile
+  s_6eabf70ecec095::t_0f6fcbff9e0824 1-64
+voice-agent-harnesses/elevenlabs/harness.py
+  s_50778e2d419f12::t_469489d9e20b95 84,87-88,117,231
+  s_50778e2d419f12::t_c195061f4d8496 1-33,35-83,85-86,89-116,118-202,219-230,232-246
+  s_50778e2d419f12::t_ffafd8712106da 203-218
+  s_50778e2d419f12::t_b1102576058a1f 34
+voice-agent-harnesses/phonic/report.py
+  s_6eabf70ecec095::t_9e97c8944616a0 1-230,232-324,330-340,342-345,347-349,353-368,370-489
+  s_6eabf70ecec095::t_811f140391c0a0 231,325-329,341,346,350-352,369
+voice-agent-harnesses/s2s-model-pricing.json
+  s_6eabf70ecec095::t_0712e67bd5e39e 105-106
+  s_50778e2d419f12::t_6b15f2b7b0a6b7 41-43,102-104
+voice-agent-harnesses/elevenlabs/realtime/Dockerfile
+  s_50778e2d419f12::t_07d1470476c411 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28c55643fa7ec9c0404e325a846e62c9217191da",
+  "prompts": {},
+  "sessions": {
+    "s_036f9399733ed9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19d98460-30a2-4854-8a13-d94be4c1399f",
+        "model": "unknown"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    },
+    "s_50778e2d419f12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "41baddf8-3084-4d88-8a2d-52ec840cdf54",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    },
+    "s_6eabf70ecec095": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49f12ded-49e1-4d1b-9eff-1f222fb0b61e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    },
+    "s_c25b448649a2a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b1f45fe-b928-41d4-8987-db2032705686",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}

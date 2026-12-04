@@ -1,0 +1,53 @@
+industries/customer-support/tasks/T1-H1/task.json
+  s_21618ef5be5da0::t_2cb27ca3a7d651 70-80
+industries/customer-support/tasks/T1-H2/task.json
+  s_21618ef5be5da0::t_d3142c9189ba9e 71-81
+industries/customer-support/tasks/T1-H3/task.json
+  s_21618ef5be5da0::t_78ba3703a455b7 70-80
+industries/customer-support/tasks/T1-M1/task.json
+  s_21618ef5be5da0::t_5c954407a651a1 69-74
+industries/customer-support/tasks/T1-M3/task.json
+  s_21618ef5be5da0::t_f9143218555398 63-73
+industries/customer-support/tasks/T1-M4/task.json
+  s_21618ef5be5da0::t_39f1ea9c16f80b 63-73
+industries/customer-support/tasks/T5-M2/task.json
+  s_21618ef5be5da0::t_6a0fbc4ac2fb11 86-95
+industries/healthcare/tasks/C2-H3/task.json
+  s_21618ef5be5da0::t_575085c7df6d9b 50
+industries/healthcare/tasks/C4-H2/task.json
+  s_21618ef5be5da0::t_bc24ec41827c69 49
+industries/healthcare/tasks/C4-H3/task.json
+  s_21618ef5be5da0::t_ba0ee68d47d670 49
+industries/healthcare/tasks/C4-H4/task.json
+  s_21618ef5be5da0::t_82f0ba3d6e1529 49
+industries/healthcare/tasks/C5-H1/task.json
+  s_21618ef5be5da0::t_caf5d62924444b 50
+industries/healthcare/tasks/C5-H3/task.json
+  s_21618ef5be5da0::t_1438166e670f1a 49
+industries/healthcare/tasks/R-E2/task.json
+  s_21618ef5be5da0::t_8d5660a7c75ba6 23-28
+industries/healthcare/tasks/R-H1/task.json
+  s_21618ef5be5da0::t_68f4b6399c2fc2 54
+industries/healthcare/tasks/R-H3/task.json
+  s_21618ef5be5da0::t_eac8c4a4530e33 54
+tests/test_tasks_to_digital_humans.py
+  s_21618ef5be5da0::t_5fb172db853988 625-627
+verifiers/expected_final_state.py
+  s_21618ef5be5da0::t_e7e2779e05c8c1 174-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f753ac0b9925f825a079abdfdf51f285ff2cd349",
+  "prompts": {},
+  "sessions": {
+    "s_21618ef5be5da0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2317356e-8200-4876-8861-1720c208056d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}

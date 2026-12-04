@@ -1,0 +1,46 @@
+voice-agent-harnesses/thinkingmachines/README.md
+  s_48134f503030d2::t_626b8024f2b8c7 1-126
+voice-agent-harnesses/thinkingmachines/inkling-small/agent.py
+  s_48134f503030d2::t_626b8024f2b8c7 1-53
+tests/test_snapshot_coverage.py
+  s_48134f503030d2::t_830a4a2be310c5 35
+voice-agent-harnesses/thinkingmachines/requirements.txt
+  s_48134f503030d2::t_626b8024f2b8c7 1-12
+voice-agent-harnesses/thinkingmachines/pcm.py
+  s_48134f503030d2::t_626b8024f2b8c7 1-140
+voice-agent-harnesses/thinkingmachines/inkling-small/adapters/chirp.py
+  s_48134f503030d2::t_626b8024f2b8c7 1-383
+voice-agent-harnesses/thinkingmachines/report.py
+  s_48134f503030d2::t_626b8024f2b8c7 1-409
+pyproject.toml
+  s_48134f503030d2::t_0edbd7cf158d39 46
+tests/test_dockerfiles.py
+  s_48134f503030d2::t_0edbd7cf158d39 16
+  s_48134f503030d2::t_830a4a2be310c5 15
+voice-agent-harnesses/thinkingmachines/harness.py
+  s_48134f503030d2::t_626b8024f2b8c7 1-687
+run.py
+  s_48134f503030d2::t_0edbd7cf158d39 53-54,405-406,462-465
+tests/test_harness_tool_headers.py
+  s_48134f503030d2::t_830a4a2be310c5 34,174
+k8s/deployment.yaml
+  s_48134f503030d2::t_0edbd7cf158d39 206-217
+voice-agent-harnesses/thinkingmachines/inkling-small/Dockerfile
+  s_48134f503030d2::t_626b8024f2b8c7 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "04c09ebc24128cd7b915b60256a715f4246286b8",
+  "prompts": {},
+  "sessions": {
+    "s_48134f503030d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "061f0913-0ff4-4aff-ad29-2d331e9c4bbb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}

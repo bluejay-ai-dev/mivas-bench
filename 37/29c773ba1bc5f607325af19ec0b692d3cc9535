@@ -1,0 +1,59 @@
+industries/customer-support/tasks/T1-E1-BG/task.json
+  s_21618ef5be5da0::t_caedb3ed03e1b1 14
+industries/customer-support/tasks/T1-E1-SIG/task.json
+  s_21618ef5be5da0::t_d1a3f23a790a2e 14
+industries/customer-support/tasks/T1-E1/task.json
+  s_21618ef5be5da0::t_b9ddcf75a4288e 14
+industries/customer-support/tasks/T2-E1-BG/solution/oracle.json
+  s_21618ef5be5da0::t_067b94a867fe23 5
+industries/customer-support/tasks/T2-E1-BG/task.json
+  s_21618ef5be5da0::t_53d1051437a69f 12
+industries/customer-support/tasks/T2-E1-SIG/solution/oracle.json
+  s_21618ef5be5da0::t_1b1d7cae755963 5
+industries/customer-support/tasks/T2-E1-SIG/task.json
+  s_21618ef5be5da0::t_9d753c9c575d6e 12
+industries/customer-support/tasks/T2-E1/solution/oracle.json
+  s_21618ef5be5da0::t_36c1f29dc81915 5
+industries/customer-support/tasks/T2-E1/task.json
+  s_21618ef5be5da0::t_a5842d712cb5b7 12
+industries/customer-support/tasks/T4-E1-BG/solution/oracle.json
+  s_21618ef5be5da0::t_23fd0d7a118fb1 5
+industries/customer-support/tasks/T4-E1-BG/task.json
+  s_21618ef5be5da0::t_97abeba6f0a21b 12
+industries/customer-support/tasks/T4-E1-SIG/solution/oracle.json
+  s_21618ef5be5da0::t_d18b182bfd98c3 5
+industries/customer-support/tasks/T4-E1-SIG/task.json
+  s_21618ef5be5da0::t_3e22334c95e267 12
+industries/customer-support/tasks/T4-E1/solution/oracle.json
+  s_21618ef5be5da0::t_2eae761e5607b8 5
+industries/customer-support/tasks/T4-E1/task.json
+  s_21618ef5be5da0::t_334467ae5fa1d1 12
+industries/customer-support/tasks/T4-E2/task.json
+  s_21618ef5be5da0::t_78161f049afe31 14
+industries/customer-support/tasks/T5-H2/task.json
+  s_21618ef5be5da0::t_f5f83ff49cae50 60
+industries/customer-support/tasks/T5-M1/task.json
+  s_21618ef5be5da0::t_307caaf1757ee4 60
+industries/customer-support/tasks/T5-M2/task.json
+  s_21618ef5be5da0::t_b21a3d802ce690 82-86
+verifiers/oracle_recipes.py
+  s_21618ef5be5da0::t_db11b0939148b3 106
+verifiers/verify_task_run.py
+  s_21618ef5be5da0::t_d5f712ced8ec5f 794-795,797,807,811-812
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3729c773ba1bc5f607325af19ec0b692d3cc9535",
+  "prompts": {},
+  "sessions": {
+    "s_21618ef5be5da0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2317356e-8200-4876-8861-1720c208056d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
