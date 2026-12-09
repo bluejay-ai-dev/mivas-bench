@@ -34,6 +34,7 @@ PROVIDER_KEYS = {
     "grok": [["GROK_API_KEY", "XAI_API_KEY"]],
     "qwen": [["DASHSCOPE_API_KEY", "QWEN_API_KEY"]],
     "phonic": [["PHONIC_API_KEY"]],
+    "smallest": [["SMALLEST_API_KEY"]],
     "livekit": [["LIVEKIT_URL"], ["LIVEKIT_API_KEY"], ["LIVEKIT_API_SECRET"], ["OPENAI_API_KEY"], ["DEEPGRAM_API_KEY"], ["ELEVENLABS_API_KEY"]],
 }
 WORKER_FAMILIES = {"livekit", "gemini"}
