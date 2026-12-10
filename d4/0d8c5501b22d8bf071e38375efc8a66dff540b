@@ -1,0 +1,19 @@
+voice-agent-harnesses/google/adapters/chirp.py
+  s_37ce881935dc7d::t_fc57501a3aa9cb 11-12,144,324-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d40d8c5501b22d8bf071e38375efc8a66dff540b",
+  "prompts": {},
+  "sessions": {
+    "s_37ce881935dc7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0eb0035f-bbc2-4e25-afd3-30c63913663e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
