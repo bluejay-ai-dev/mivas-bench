@@ -55,7 +55,9 @@
     "_note_nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4": "LLM leg of openai/realtime-open-cascaded at the base model's OpenRouter list price (same basis as the CALLM row). The STT (Nemotron 3.5 Transcribe) and TTS (Magpie Multilingual) legs are self-hosted on the same deployment and have no per-use list price, so this is a floor.",
     "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4": { "inputText": 0.15, "inputAudio": null, "cachedText": 0.02, "cachedAudio": null, "outputText": 0.47, "outputAudio": null },
     "_note_gpt-4.1": "Text-only LLM leg of the livekit/cascaded pair (Deepgram Flux + gpt-4.1 + ElevenLabs Flash v2.5); see component_pricing for the other two legs. Verified 2026-08-22 on https://developers.openai.com/api/docs/pricing.",
-    "gpt-4.1":                       { "inputText": 2.00, "inputAudio": null, "cachedText": 0.50, "cachedAudio": null, "outputText": 8.00, "outputAudio": null }
+    "gpt-4.1":                       { "inputText": 2.00, "inputAudio": null, "cachedText": 0.50, "cachedAudio": null, "outputText": 8.00, "outputAudio": null },
+    "_note_gpt-6-sol": "LLM leg of livekit/closed-cascaded at the OpenAI list price (2026-12-15). Reasoning tokens bill as output.",
+    "gpt-6-sol": { "inputText": 2.0, "inputAudio": null, "cachedText": 0.2, "cachedAudio": null, "outputText": 10.0, "outputAudio": null }
   },
   "_note_verified": "Every row in active benchmark use was re-verified against the vendor's official page on 2026-09-29: gpt-realtime-2.1, gpt-realtime-2.1-mini, gpt-4.1, gpt-6-astra, gpt-5.6-sol and gpt-live-1 on https://developers.openai.com/api/docs/pricing plus the model pages; gemini-3.8-live, gemini-3.8-live-extended-thinking, gemini-3.1-flash-live-preview and gemini-2.5-flash-native-audio on https://ai.google.dev/gemini-api/docs/pricing; amazon.nova-2-sonic-v1:0 on the AWS Price List API offer file https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.csv (publication 2026-09-01, USE1-NovaSonic2.0-* SKUs, per-1K x 1000; the aws.amazon.com/bedrock/pricing table is script-rendered and the old b0.p.awsstatic.com map is gone); qwen-audio-3.0-realtime-plus on https://www.alibabacloud.com/help/en/model-studio/model-pricing (Singapore / International, now printed in USD: 0.80 / 6.40 / 6.40 / 24.00); grok-voice-latest on https://docs.x.ai/docs/models; Deepgram Flux on https://deepgram.com/pricing; ElevenLabs Flash v2.5 on https://elevenlabs.io/pricing/api. Only the ElevenLabs rate changed (component_pricing.tts). Earlier check: 2026-08-22.",
   "_note_cached_semantics": "cachedText/cachedAudio are the DISCOUNTED rate for tokens that are already inside the input lane, not an extra lane. Bill (input - cached) at the input rate + cached at the cached rate. Confirmed for OpenAI (input_token_details.cached_tokens sits inside input_tokens) and Gemini (promptTokenCount 'includes the number of tokens in the cached content'). Bedrock is the exception — it reports cacheReadInputTokens ALONGSIDE inputTokens — but neither Nova Sonic id supports prompt caching, so no cached tokens ever appear.",
@@ -106,6 +108,14 @@
     "prism":                         0.08
   },
   "component_pricing": {
+    "_by_llm": "A cascaded pair whose STT/TTS differ from the default legs below is keyed by its LLM id.",
+    "by_llm": {
+      "gpt-6-sol": {
+        "stt": { "vendor": "assemblyai", "model": "assemblyai-stt-3-7-realtime-agent", "usd_per_minute": 0.0075 },
+        "tts": { "vendor": "cartesia", "model": "sonic-3.6", "usd_per_1k_characters": 0.05 },
+        "_note_": "https://livekit.com/pricing/inference 2026-12-15, Build/Ship rates (Sonic 3.6 is $50 per 1M characters)."
+      }
+    },
     "_comment": "Non-LLM legs of the livekit/cascaded pair, priced from the mivas.stt.audio_duration_s / mivas.tts.characters attrs on the voice.call root. cost_usd = cost_llm_usd + cost_stt_usd + cost_tts_usd.",
     "stt": {
       "vendor": "deepgram",
