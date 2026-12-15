@@ -22,6 +22,7 @@ import contextlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any, Awaitable, Callable, Literal
 
@@ -45,6 +46,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 TOOL_SERVER_URL = os.environ.get("TOOL_SERVER_URL", "http://127.0.0.1:8000").rstrip("/")
 # Let farewell audio finish before tearing down Realtime after end_call.
 END_CALL_CLOSE_DELAY_S = float(os.environ.get("MIVAS_END_CALL_CLOSE_DELAY_S", "2.5"))
+# A server that paces audio in real time (Baseten) is still mid-goodbye after that delay,
+# so also wait for the agent's audio to go quiet, up to a cap.
+FAREWELL_QUIET_S = 1.5
+FAREWELL_MAX_S = 20.0
 
 # Session tools: name → handler. `end_call` is local; every other session tool
 # POSTs (so Bluejay records the call) and then the session closes.
@@ -118,13 +123,18 @@ def _session_from_ctx(tool_ctx: Any) -> Any:
     return getattr(ctx, "session", None)
 
 
-async def _close_session_soon(session: Any, delay_s: float | None = None) -> None:
-    """Hang up after a short delay so farewell audio can finish playing.
+async def _close_session_soon(session: Any, ctx: Any = None) -> None:
+    """Hang up once farewell audio has finished playing.
 
     Awaiting close inside the tool deadlocks SDK cleanup; closing immediately
     cuts off the model's goodbye and races Chirp inbound send_audio.
     """
-    await asyncio.sleep(END_CALL_CLOSE_DELAY_S if delay_s is None else delay_s)
+    deadline = time.monotonic() + FAREWELL_MAX_S
+    await asyncio.sleep(END_CALL_CLOSE_DELAY_S)
+    while isinstance(ctx, dict) and time.monotonic() < deadline:
+        if time.monotonic() - ctx.get("last_audio_at", 0.0) >= FAREWELL_QUIET_S:
+            break
+        await asyncio.sleep(0.1)
     with contextlib.suppress(Exception):
         await session.close()
 
@@ -146,7 +156,9 @@ def _fn_tool(spec: dict, *, session_tool: bool = False) -> FunctionTool:
         if session_tool:
             session = _session_from_ctx(tool_ctx)
             if session is not None:
-                asyncio.create_task(_close_session_soon(session))
+                asyncio.create_task(
+                    _close_session_soon(session, getattr(tool_ctx, "context", None))
+                )
         return json.dumps(result)
 
     return FunctionTool(
@@ -310,6 +322,15 @@ if __name__ == "__main__":
         assert out == '{"success": true}'
         assert closed
 
+        # audio still arriving holds the hangup open; quiet releases it
+        closed = False
+        ctx = {"last_audio_at": time.monotonic() + END_CALL_CLOSE_DELAY_S}
+        task = asyncio.create_task(_close_session_soon(FakeSession(), ctx))
+        await asyncio.sleep(END_CALL_CLOSE_DELAY_S + 0.5)
+        assert not closed, "hung up mid-goodbye"
+        await task
+        assert closed
+
         start, agents = build_agents("control-industry")
         assert any(t.name == "end_call" for t in start.tools)
         assert any(t.name == "schedule_appointment" for t in agents["scheduler"].tools)
@@ -331,7 +352,7 @@ if __name__ == "__main__":
         assert "August 19, 2026" in clock
 
         # every shipped industry builds without per-tool harness handlers
-        for industry in ("healthcare", "legal", "travel"):
+        for industry in ("healthcare", "legal", "customer-support"):
             ind_start, ind_agents = build_agents(industry)
             assert ind_agents, industry
         print(f"ok session tools start={start.name} agents={list(agents)}")

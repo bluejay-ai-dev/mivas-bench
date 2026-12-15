@@ -36,6 +36,7 @@ ENV HARNESS=openai/realtime-open-cascaded \
     REALTIME_AUTH_SCHEME=Api-Key \
     REALTIME_TURN_DETECTION=server_vad \
     REALTIME_VOICE=Magpie-Multilingual.EN-US.Mia \
+    MIVAS_NUDGE_INITIAL_DELAY_S=0.2 \
     OPENAI_REALTIME_MODEL=nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 \
     CHIRP_PORT=8766 \
     CHIRP_USER="" \
