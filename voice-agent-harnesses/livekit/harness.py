@@ -490,6 +490,14 @@ def wire_usage(session: AgentSession) -> None:
     def _metrics(ev: Any) -> None:
         report.record_usage(getattr(ev, "metrics", ev))
 
+    @session.on("conversation_item_added")
+    def _turn(ev: Any) -> None:
+        # per-turn latency split (end of turn / LLM / TTS), for tuning a cascade from pod logs
+        m = getattr(getattr(ev, "item", None), "metrics", None) or {}
+        split = {k: round(v, 2) for k, v in m.items() if isinstance(v, float) and v < 1e6}
+        if split:
+            logger.info("turn %s %s", ev.item.role, split)
+
 
 async def run_call(
     ctx: JobContext,
@@ -542,7 +550,9 @@ async def run_call(
         session = build_session(bp)
         wire_speech_spans(session)
         wire_usage(session)
-        await session.start(room=ctx.room, agent=build_agent(bp, hangup))
+        # record=False: LiveKit Cloud's session upload is unused here, and once its quota is
+        # spent every call logs 429s and stalls at shutdown.
+        await session.start(room=ctx.room, agent=build_agent(bp, hangup), record=False)
 
         await asyncio.sleep(GREETING_DELAY_S)
 
