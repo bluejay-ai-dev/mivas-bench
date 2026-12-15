@@ -253,11 +253,14 @@ def build_from_blueprint(industry_dir: str | Path, model: str) -> RealtimeRunner
                         # User audio → text for the instrumentor's prompt buffer.
                         "transcription": {"model": "gpt-4o-mini-transcribe"},
                         "turn_detection": {
-                            "type": "semantic_vad",
+                            "type": os.environ.get("REALTIME_TURN_DETECTION") or "semantic_vad",
                             "interrupt_response": True,
                         },
                     },
-                    "output": {"format": "pcm16", "voice": "ash"},
+                    "output": {
+                        "format": "pcm16",
+                        "voice": os.environ.get("REALTIME_VOICE") or "ash",
+                    },
                 },
                 "tool_choice": "auto",
                 # Realtime API server-side traces → OpenAI dashboard.

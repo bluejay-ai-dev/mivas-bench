@@ -70,6 +70,8 @@ HARNESS_MODELS = {
     "smallest-hydra@v1.1": "hydra-v1.1",
     # Fish bills $1.20 per session hour, metered on duration (usage carries tokens only)
     "openai-realtime-fish-1-mini": "realtime-1-mini",
+    # LLM leg only: Nemotron Transcribe and Magpie run self-hosted with no list price
+    "openai-realtime-open-cascaded": "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
 }
 
 # Voice session billed per minute on top of a delegated text backend: slug prefix → per-minute row.

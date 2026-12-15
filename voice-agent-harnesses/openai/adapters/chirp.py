@@ -93,13 +93,17 @@ async def _nudge_until_open(session, opened: asyncio.Event, draining: asyncio.Ev
 
 def _model_config(workflow: str, sim_id: str | None) -> dict | None:
     """Per-session model config. REALTIME_URL / REALTIME_API_KEY_ENV point an
-    OpenAI-Realtime-compatible vendor (Fish Audio) at its own endpoint and key."""
+    OpenAI-Realtime-compatible vendor (Fish Audio, Baseten) at its own endpoint and key;
+    REALTIME_AUTH_SCHEME replaces `Bearer` when the vendor wants another scheme."""
     cfg: dict = {}
     if os.environ.get("REALTIME_URL"):
         cfg["url"] = os.environ["REALTIME_URL"]
     key_env = os.environ.get("REALTIME_API_KEY_ENV")
     if key_env and os.environ.get(key_env):
         cfg["api_key"] = os.environ[key_env]
+        if scheme := os.environ.get("REALTIME_AUTH_SCHEME"):
+            # explicit headers replace the SDK's default Bearer header
+            cfg["headers"] = {"Authorization": f"{scheme} {os.environ[key_env]}"}
     if sim_id:
         cfg["initial_model_settings"] = {
             "tracing": {
