@@ -557,7 +557,14 @@ async def run_call(
         await asyncio.sleep(GREETING_DELAY_S)
 
         greeting = pack_greeting(bp)
-        if greet == "say":
+        if greet == "pack":
+            # Scripted opener only when the pack has one; otherwise the start agent
+            # greets from its own prompt, as the CHIRP harnesses do.
+            if bp["greeting"]:
+                await session.say(bp["greeting"])
+            else:
+                session.generate_reply()
+        elif greet == "say":
             # realtime models with mutable_chat_context=False reject generate_reply;
             # a TTS on the session lets say() deliver the scripted opener instead.
             await session.say(greeting)

@@ -56,5 +56,5 @@ if __name__ == "__main__":
             build_session=build_session,
             build_agent=lambda bp, hangup: harness.BlueprintAgent(bp, bp["start"], hangup),
             model=MODEL,
-            greet="say",
+            greet="pack",
         )
