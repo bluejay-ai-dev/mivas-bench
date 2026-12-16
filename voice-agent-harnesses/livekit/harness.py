@@ -349,6 +349,14 @@ class BlueprintAgent(Agent):
     async def on_enter(self) -> None:
         if not self._entered_by_handoff:
             return  # the call-opening greeting is run_call's job
+        # A new Agent starts with an empty context. Carry the whole call over, including what
+        # earlier agents' tools returned (ids, balances), so the caller is not asked twice.
+        await self.update_chat_ctx(
+            self.session.history.copy(
+                exclude_instructions=True, exclude_handoff=True, exclude_config_update=True
+            ),
+            exclude_invalid_function_calls=False,
+        )
         if self._opener:
             self.session.say(self._opener)
         else:
