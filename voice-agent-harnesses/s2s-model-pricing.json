@@ -113,7 +113,7 @@
       "gpt-6-sol": {
         "stt": { "vendor": "assemblyai", "model": "assemblyai-stt-3-7-realtime-agent", "usd_per_minute": 0.0075 },
         "tts": { "vendor": "cartesia", "model": "sonic-3.6", "usd_per_1k_characters": 0.05 },
-        "_note_": "https://livekit.com/pricing/inference 2026-12-15, Build/Ship rates (Sonic 3.6 is $50 per 1M characters)."
+        "_note_": "Per-use list rates at https://livekit.com/pricing/inference, 2026-12-15 (Sonic 3.6 is $50 per 1M characters; Cartesia itself sells monthly credit plans)."
       }
     },
     "_comment": "Non-LLM legs of the livekit/cascaded pair, priced from the mivas.stt.audio_duration_s / mivas.tts.characters attrs on the voice.call root. cost_usd = cost_llm_usd + cost_stt_usd + cost_tts_usd.",

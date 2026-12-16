@@ -1,9 +1,8 @@
 """MIVAS LiveKit runtime — closed cascaded baseline:
 AssemblyAI STT 3.7 Realtime Agent + GPT-6 Sol (low) + Cartesia Sonic 3.6.
 
-All three legs run through LiveKit Inference, so the pod needs only the LiveKit
-project credentials. AssemblyAI decides when the caller's turn ends; Silero only
-drives interruptions.
+Each leg calls its vendor directly: ASSEMBLYAI_API_KEY, OPENAI_API_KEY, CARTESIA_API_KEY.
+AssemblyAI decides when the caller's turn ends; Silero only drives interruptions.
 
     python closed-cascaded/agent.py dev      # local worker, picks up Bluejay SIP dispatch
 """
@@ -20,9 +19,8 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 
-from livekit.agents import AgentSession, inference  # noqa: E402
-from livekit.agents.inference import responses  # noqa: E402
-from livekit.plugins import silero  # noqa: E402
+from livekit.agents import AgentSession  # noqa: E402
+from livekit.plugins import assemblyai, cartesia, openai, silero  # noqa: E402
 
 import harness  # noqa: E402
 
@@ -32,12 +30,10 @@ MODEL = "gpt-6-sol"
 
 def build_session(_bp):
     return AgentSession(
-        stt=inference.STT("assemblyai/assemblyai-stt-3-7-realtime-agent", language="en"),
+        stt=assemblyai.STT(model="assemblyai-stt-3-7-realtime-agent", language_codes="en"),
         # Responses API: OpenAI rejects function tools + reasoning effort on chat completions.
-        llm=responses.LLM(f"openai/{MODEL}", reasoning="low"),
-        tts=inference.TTS(
-            "cartesia/sonic-3.6", voice="9626c31c-bec5-4cca-baa8-f8ba9e84c8bc", language="en"
-        ),
+        llm=openai.responses.LLM(model=MODEL, reasoning={"effort": "low"}),
+        tts=cartesia.TTS(model="sonic-3.6", voice="9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"),
         vad=silero.VAD.load(),
         # The STT already waits for end of turn; LiveKit's 0.5 s on top would be dead air.
         turn_handling={"turn_detection": "stt", "endpointing": {"min_delay": 0.0}},

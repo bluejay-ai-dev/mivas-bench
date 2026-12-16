@@ -33,9 +33,8 @@ ENV HARNESS=livekit/closed-cascaded \
     LIVEKIT_API_KEY="" \
     LIVEKIT_API_SECRET="" \
     OPENAI_API_KEY="" \
-    GOOGLE_API_KEY="" \
-    DEEPGRAM_API_KEY="" \
-    ELEVENLABS_API_KEY="" \
+    ASSEMBLYAI_API_KEY="" \
+    CARTESIA_API_KEY="" \
     BLUEJAY_API_KEY="" \
     BLUEJAY_API_URL="" \
     BLUEJAY_OTLP_ENDPOINT=""
@@ -52,7 +51,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv pip install --system \
       -r /tmp/industry-requirements.txt \
       -r /tmp/harness-requirements.txt \
-      "livekit-agents==1.9.3"
+      "livekit-agents[assemblyai,cartesia,openai,silero]==1.9.3"
 
 COPY industries/${INDUSTRY}/ /app/industry/
 COPY voice-agent-harnesses/livekit/ /app/harness/

@@ -56,6 +56,14 @@ def _tool_names(agent) -> set[str]:
     return set(lk_llm.ToolContext(agent.tools).function_tools)
 
 
+def test_optional_fields_stay_optional() -> None:
+    bp = load_blueprint("healthcare")
+    for name in bp["agents"]:
+        tools = BlueprintAgent(bp, name, asyncio.Event()).tools
+        for tool in lk_llm.ToolContext(tools).parse_function_tools("openai.responses"):
+            assert tool["strict"] is False, tool["name"]
+
+
 def test_real_handoff() -> None:
     """The handoff must yield a *different* agent with the scheduler's own prompt and
     tools — the receptionist must not be able to book, and vice versa."""
@@ -210,6 +218,7 @@ def test_usage_stamped_on_root() -> None:
 if __name__ == "__main__":
     test_sim_result_id()
     test_blueprint()
+    test_optional_fields_stay_optional()
     test_real_handoff()
     test_generic_industries()
     test_pack_greeting_and_agent_name()

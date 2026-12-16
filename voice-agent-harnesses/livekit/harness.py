@@ -267,6 +267,8 @@ def _blueprint_tools(
                 f"Hand off to the {t.get('handoff_to')} agent." if t.get("handoff") else name,
             ),
             "parameters": _param_schema(spec),
+            # OpenAI's Responses API defaults to strict, which marks optional fields required.
+            "strict": False,
         }
 
         if t.get("handoff"):
