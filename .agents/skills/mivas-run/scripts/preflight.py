@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 PROVIDER_KEYS = {
     "openai": [["OPENAI_API_KEY"]],
+    "openai/realtime-fish-1-mini": [["FISH_API_KEY"]],
     "gemini": [["GOOGLE_API_KEY"], ["LIVEKIT_URL"], ["LIVEKIT_API_KEY"], ["LIVEKIT_API_SECRET"]],
     "aws": [["AWS_ACCESS_KEY_ID", "AWS_PROFILE"], ["AWS_SECRET_ACCESS_KEY", "AWS_PROFILE"]],
     "grok": [["GROK_API_KEY", "XAI_API_KEY"]],
@@ -107,7 +108,7 @@ def check_pair(harness: str, industry: str) -> None:
 
 def check_provider_keys(harness: str) -> None:
     family = harness.split("/", 1)[0]
-    groups = PROVIDER_KEYS.get(family)
+    groups = PROVIDER_KEYS.get(harness) or PROVIDER_KEYS.get(family)
     if groups is None:
         rec("WARN", "provider keys", f"unknown family {family}; check its README for env vars")
         return

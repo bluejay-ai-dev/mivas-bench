@@ -72,6 +72,8 @@
     "gpt-live-1":                    0.05,
     "_note_phonic": "Phonic bills one price per conversation minute with no per-token or LLM pass-through charges (phonic.ai/pricing, 2026-10-27): Starter $0.06/min, Pro $0.055/min. Benchmark cost uses the Starter list price. The STS socket reports no usage; billed minutes are GET /v1/conversations/{id} duration_ms, keyed by the trace root attribute phonic.conversation_id.",
     "phonic-1":                      0.06,
+    "_note_realtime-1-mini": "Fish Realtime-1 Mini bills $1.20 per session hour (= $0.02/min), from session.created until close (https://docs.fish.audio/api-reference/endpoint/websocket/realtime). Usage reports token counts only, so cost is minutes x rate.",
+    "realtime-1-mini":               0.02,
     "grok-voice-latest":             0.08,
     "grok-voice-think-fast-2.0":     0.08,
     "grok-voice-3.0":                0.08,
