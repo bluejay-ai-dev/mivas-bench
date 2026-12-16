@@ -6,5 +6,9 @@
   "4-live": {
     "GEMINI_LIVE_MODEL": "gemini-4-live",
     "GEMINI_KEEP_PLAYOUT": "1"
+  },
+  "live-1": {
+    "GEMINI_LIVE_MODEL": "gemini-live-1",
+    "GEMINI_KEEP_PLAYOUT": "1"
   }
 }

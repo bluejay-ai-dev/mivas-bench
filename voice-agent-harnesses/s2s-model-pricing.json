@@ -27,6 +27,8 @@
     "gemini-3.8-live-extended-thinking": { "inputText": 0.75, "inputAudio": 3.0,  "cachedText": null, "cachedAudio": null, "outputText": 4.5, "outputAudio": 12.0 },
     "_note_gemini-4-live": "Gemini 4 Live model page and pricing page 2026-12-04: token pricing unchanged from 3.8 Live.",
     "gemini-4-live":                 { "inputText": 0.75, "inputAudio": 3.0,  "cachedText": null, "cachedAudio": null, "outputText": 4.5, "outputAudio": 12.0 },
+    "_note_gemini-live-1": "Gemini API pricing page 2026-12-16: same text and audio rates as Gemini 4 Live; cached input is discounted 95% (implicit caching only).",
+    "gemini-live-1":                 { "inputText": 0.75, "inputAudio": 3.0,  "cachedText": 0.0375, "cachedAudio": 0.15, "outputText": 4.5, "outputAudio": 12.0 },
     "_note_gemini-live-2.5-flash-preview": "Unused, and this id no longer appears on https://ai.google.dev/gemini-api/docs/pricing (checked 2026-08-22). Vertex still lists a 'Gemini 2.5 Flash Live API' row at 0.50 / 3.00 / 2.00 / 12.00 — the rates below are stale. Do not price against this row.",
     "gemini-live-2.5-flash-preview": { "inputText": 0.35, "inputAudio": 2.1,  "cachedText": null, "cachedAudio": null, "outputText": 1.5, "outputAudio": 8.5 },
 
@@ -61,6 +63,7 @@
     "gemini-3.8-live":                   { "inputTokensPerSecond": 32.0, "inputUsdPerMinute": 0.005, "outputUsdPerMinute": 0.018, "textCharsPerToken": 4.0 },
     "gemini-3.8-live-extended-thinking": { "inputTokensPerSecond": 32.0, "inputUsdPerMinute": 0.005, "outputUsdPerMinute": 0.018, "textCharsPerToken": 4.0 },
     "gemini-4-live":                     { "inputTokensPerSecond": 32.0, "inputUsdPerMinute": 0.005, "outputUsdPerMinute": 0.018, "textCharsPerToken": 4.0 },
+    "gemini-live-1":                     { "inputTokensPerSecond": 32.0, "inputUsdPerMinute": 0.005, "outputUsdPerMinute": 0.018, "textCharsPerToken": 4.0 },
     "gemini-3.1-flash-live-preview":     { "inputTokensPerSecond": 32.0, "inputUsdPerMinute": 0.005, "outputUsdPerMinute": 0.018, "textCharsPerToken": 4.0 },
     "gemini-2.5-flash-native-audio":     { "inputTokensPerSecond": 32.0, "outputTokensPerSecond": 32.0, "textCharsPerToken": 4.0 },
     "_note_gemini": "https://ai.google.dev/gemini-api/docs/pricing 2026-09-29, Gemini 3.8 Live / 3.1 Flash Live row: input '$3.00 or $0.005/min (audio)', output '$12.00 or $0.018/min (audio)' — the per-minute prices are applied directly to measured seconds ($0.018/min at $12/1M implies 25 tokens/s, which is what the 3.8 usage packets show empirically: ~26 tok/s). https://ai.google.dev/gemini-api/docs/tokens: 'Audio: 32 tokens per second', 'a token is equivalent to about 4 characters'. The 2.5 native-audio row publishes no per-minute figure, so it uses 32 tokens/s at its token rates.",
