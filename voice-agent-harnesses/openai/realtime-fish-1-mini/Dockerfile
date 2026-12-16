@@ -61,6 +61,6 @@ RUN chmod +x /app/runtime/entrypoint.sh \
     && mkdir -p /data \
     && test -f "${HARNESS_DIR}/agent.py"
 
-EXPOSE 8000 8765
+EXPOSE 8000 8766
 
 CMD ["/app/runtime/entrypoint.sh"]
