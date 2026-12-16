@@ -1,0 +1,22 @@
+tests/test_verify_task_run.py
+  h_bbe1a3ca680b9f 931-944
+verifiers/expected_final_state.py
+  h_bbe1a3ca680b9f 237
+verifiers/verify_task_run.py
+  h_bbe1a3ca680b9f 862,995
+voice-agent-harnesses/openai/realtime-fish-1-mini/Dockerfile
+  h_bbe1a3ca680b9f 64
+voice-agent-harnesses/openai/realtime-fish-1-mini/adapters/chirp.py
+  h_bbe1a3ca680b9f 1,9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ee9bcf34982e964a8635c566801085fbbb2d5bb",
+  "prompts": {},
+  "humans": {
+    "h_bbe1a3ca680b9f": {
+      "author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+voice-agent-harnesses/google/adapters/chirp.py
+  s_37ce881935dc7d::t_db972d976bedd8 1-423
+voice-agent-harnesses/google/harness.py
+  s_37ce881935dc7d::t_3a152f34263a90 1-222
+  s_37ce881935dc7d::t_1bff4e713616c2 223-224
+.agents/skills/mivas-run/scripts/preflight.py
+  s_37ce881935dc7d::t_a7a9b3e96014eb 38
+k8s/deployment.yaml
+  s_37ce881935dc7d::t_e7180c88a5e5ff 186-191
+run.py
+  s_37ce881935dc7d::t_1eb15c1dae8d77 44-45,454
+scripts/eval_costs.py
+  s_37ce881935dc7d::t_a92c198a3a8877 69-70
+scripts/runbook.py
+  s_37ce881935dc7d::t_d1fac8ba5814e6 90
+tests/test_dockerfiles.py
+  s_37ce881935dc7d::t_a5b66d27cdd866 15-16
+voice-agent-harnesses/google/fluid-chatter/Dockerfile
+  s_37ce881935dc7d::t_b4aa2021e82ca5 1-64
+voice-agent-harnesses/google/fluid-chatter/adapters/chirp.py
+  s_37ce881935dc7d::t_6e190178e00d4d 1-8
+voice-agent-harnesses/google/fluid-chatter/agent.py
+  s_37ce881935dc7d::t_8064d43bb50600 1-28
+voice-agent-harnesses/google/fluid-chatter/variants.json
+  s_37ce881935dc7d::t_c5b3e744c556b8 1-6
+voice-agent-harnesses/google/report.py
+  s_37ce881935dc7d::t_6abe5f6fd7dc29 1-426
+voice-agent-harnesses/google/requirements.txt
+  s_37ce881935dc7d::t_107c173885347f 1-6
+voice-agent-harnesses/s2s-model-pricing.json
+  s_37ce881935dc7d::t_1b876c86eea5ad 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd5736cfde6e73c11d56007ccf3d94fd7dad7238",
+  "prompts": {},
+  "sessions": {
+    "s_37ce881935dc7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0eb0035f-bbc2-4e25-afd3-30c63913663e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}

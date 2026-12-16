@@ -1,0 +1,21 @@
+voice-agent-harnesses/openai/harness.py
+  s_5a3bb86eda8878::t_13f426ddceceb5 169-171
+voice-agent-harnesses/openai/test_tool_schemas.py
+  s_5a3bb86eda8878::t_effb15e68f2e81 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2e10af7bb1d98ee4967bafa81bd2dc3f23e4d4d5",
+  "prompts": {},
+  "sessions": {
+    "s_5a3bb86eda8878": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ce507ae-3479-4132-a3b9-e92af73d3cc0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
