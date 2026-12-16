@@ -166,6 +166,9 @@ def _fn_tool(spec: dict, *, session_tool: bool = False) -> FunctionTool:
         description=spec.get("description", name),
         params_json_schema=schema,
         on_invoke_tool=on_invoke,
+        # strict mode rewrites the schema so every optional field is required, which
+        # contradicts the packs: they mark optional fields by leaving them out of `required`.
+        strict_json_schema=False,
     )
 
 
