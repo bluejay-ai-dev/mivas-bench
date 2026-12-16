@@ -103,7 +103,7 @@ def _split_name(full: Any) -> tuple[str, str]:
 def base_calls(task: dict[str, Any]) -> list[dict[str, Any]]:
     calls = []
     for raw in task.get("exp_tool_calls") or []:
-        name = str(raw.get("name") or "").strip()
+        name = str(raw.get("name") or "").strip().split("|")[0]  # "a|b" keys: replay the first
         if not name:
             continue
         params = raw.get("parameters") if isinstance(raw.get("parameters"), dict) else {}

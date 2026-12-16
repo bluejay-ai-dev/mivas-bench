@@ -82,7 +82,7 @@ tool adherence AND handoff adherence AND database-state adherence
 
 All three applicable verifiers must pass. A successful database write cannot conceal an incorrect route, and a correct handoff cannot conceal a missing tool call. This separation also produces component-level feedback for multi-step tasks, exposing whether a failure arose from action selection, agent routing, or state mutation rather than collapsing the interaction into a single opaque judgment.
 
-The verifier matches expected tools by name and constrained arguments, checks the expected handoffs as an ordered path, and compares final state over the industry's write-bearing tables. Transcript quality, audio behavior, latency, and cost remain diagnostic evidence. They do not substitute for deterministic task correctness.
+The verifier matches expected tools by name and constrained arguments (a key may name two interchangeable tools, and dollar amounts match whether written as digits or words), checks the expected handoffs as an ordered path, and compares final state over the industry's write-bearing tables. Transcript quality, audio behavior, latency, and cost remain diagnostic evidence. They do not substitute for deterministic task correctness.
 
 ### Pass@1 and Pass<sup>5</sup>
 

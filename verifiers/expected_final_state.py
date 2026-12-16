@@ -171,7 +171,10 @@ def states_match(expected: Any, actual: Any) -> bool:
 
 def _args(call: dict[str, Any]) -> dict[str, Any]:
     raw = call.get("parameters")
-    return dict(raw) if isinstance(raw, dict) else {}
+    if not isinstance(raw, dict):
+        return {}
+    # an {"any_of": [...]} constraint replays its first option
+    return {k: (v["any_of"][0] if isinstance(v, dict) and v.get("any_of") else v) for k, v in raw.items()}
 
 
 def _carry(args: dict[str, Any], prior: dict[str, Any] | None) -> dict[str, Any]:

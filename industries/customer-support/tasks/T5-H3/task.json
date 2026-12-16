@@ -57,17 +57,6 @@
       "name": "transfer_to_orders"
     },
     {
-      "name": "get_order",
-      "parameters": {
-        "order_number": {
-          "any_of": [
-            "KE-4495108",
-            "KE4495108"
-          ]
-        }
-      }
-    },
-    {
       "name": "quote_price_match",
       "parameters": {
         "order_number": {

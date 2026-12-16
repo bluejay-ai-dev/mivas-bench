@@ -927,3 +927,10 @@ def test_order_numbers_match_with_or_without_separators() -> None:
     assert vtr._values_equal("order_number", "KE-4483316", "KE4483316")
     assert vtr._values_equal("order_number", "KE-4471209", "ke 4471209")
     assert not vtr._values_equal("order_number", "KE-4483316", "KE-4483317")
+
+
+def test_amount_spoken_as_words_matches_digits() -> None:
+    spoken = "three hundred ninety nine dollars and ninety nine cents"
+    assert vtr._canon_amount(spoken) == "399.99"
+    assert vtr._values_equal("amount", {"any_of": ["399.99", "$399.99"]}, spoken)
+    assert not vtr._values_equal("amount", "399.99", "three hundred ninety eight dollars")
