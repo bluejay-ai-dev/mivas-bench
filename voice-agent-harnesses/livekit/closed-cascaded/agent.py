@@ -30,7 +30,10 @@ MODEL = "gpt-6-sol"
 
 def build_session(_bp):
     return AgentSession(
-        stt=assemblyai.STT(model="assemblyai-stt-3-7-realtime-agent", language_codes="en"),
+        # The plugin ends a turn after 100 ms of silence, which cuts callers off at "Thanks."
+        stt=assemblyai.STT(
+            model="assemblyai-stt-3-7-realtime-agent", language_codes="en", min_turn_silence=400
+        ),
         # Responses API: OpenAI rejects function tools + reasoning effort on chat completions.
         # store=False sends the full history each turn. Chaining on previous_response_id dies with
         # the socket on a zero-data-retention org, and an interruption closes the socket.
