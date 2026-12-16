@@ -939,8 +939,8 @@ def test_amount_spoken_as_words_matches_digits() -> None:
 def test_either_tool_key_matches_both_names() -> None:
     key = {"name": "get_fee|send_sms", "parameters": {"fee": "delivery"}}
     schemas = {
-        "get_fee": {"parameters": {"properties": {"fee": {"type": "string"}}}},
-        "send_sms": {"parameters": {"properties": {"to": {"type": "string"}}}},
+        "get_fee": {"inputSchema": {"properties": {"fee": {"type": "string"}}}},
+        "send_sms": {"inputSchema": {"properties": {"to": {"type": "string"}}}},
     }
     sms = {"name": "send_sms", "parameters": {"to": "x"}}
     assert vtr._calls_match(key, {"name": "get_fee", "parameters": {"fee": "delivery"}}, schemas)
