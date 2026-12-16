@@ -1,0 +1,27 @@
+dataset/CHANGELOG.md
+  s_6a3091a9eafa0e::t_2951f1e5bce6d5 10-22
+dataset/README.md
+  s_6a3091a9eafa0e::t_d5f0220b1c449b 18,51
+dataset/customer-support/tasks.jsonl
+  s_6a3091a9eafa0e::t_9a41dafa8fdad0 1-3
+dataset/healthcare/tasks.jsonl
+  s_6a3091a9eafa0e::t_e3260ee289e3a1 1-3
+dataset/legal/tasks.jsonl
+  s_6a3091a9eafa0e::t_53fc265d6814ea 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23c8c0564a2c552380432155343c2c54db2b6ff2",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+.agents/skills/mivas-run/HARNESS.md
+  h_bbe1a3ca680b9f 15
+.agents/skills/mivas-run/INFERENCE.md
+  h_bbe1a3ca680b9f 19
+.agents/skills/mivas-run/scripts/preflight.py
+  h_bbe1a3ca680b9f 32,111
+.env.example
+  h_bbe1a3ca680b9f 70-72
+README.md
+  h_bbe1a3ca680b9f 252
+k8s/deployment.yaml
+  h_bbe1a3ca680b9f 88-93
+k8s/secret.example.yaml
+  h_bbe1a3ca680b9f 17
+run.py
+  h_bbe1a3ca680b9f 40,445
+runtime/entrypoint.sh
+  h_bbe1a3ca680b9f 34
+scripts/eval_costs.py
+  h_bbe1a3ca680b9f 64-65
+tests/test_dockerfiles.py
+  h_bbe1a3ca680b9f 15-16
+voice-agent-harnesses/openai/README.md
+  h_bbe1a3ca680b9f 9
+voice-agent-harnesses/openai/adapters/chirp.py
+  h_bbe1a3ca680b9f 93-113,127,229-231
+voice-agent-harnesses/openai/realtime-fish-1-mini/Dockerfile
+  h_bbe1a3ca680b9f 1-66
+voice-agent-harnesses/openai/realtime-fish-1-mini/README.md
+  h_bbe1a3ca680b9f 1-18
+voice-agent-harnesses/openai/realtime-fish-1-mini/adapters/chirp.py
+  h_bbe1a3ca680b9f 1-8
+voice-agent-harnesses/openai/realtime-fish-1-mini/agent.py
+  h_bbe1a3ca680b9f 1-57
+voice-agent-harnesses/s2s-model-pricing.json
+  h_bbe1a3ca680b9f 75-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66b7d2d6db86931b30781e197aff162e88366320",
+  "prompts": {},
+  "humans": {
+    "h_bbe1a3ca680b9f": {
+      "author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
