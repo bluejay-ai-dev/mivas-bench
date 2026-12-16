@@ -32,7 +32,9 @@ def build_session(_bp):
     return AgentSession(
         stt=assemblyai.STT(model="assemblyai-stt-3-7-realtime-agent", language_codes="en"),
         # Responses API: OpenAI rejects function tools + reasoning effort on chat completions.
-        llm=openai.responses.LLM(model=MODEL, reasoning={"effort": "low"}),
+        # store=False sends the full history each turn. Chaining on previous_response_id dies with
+        # the socket on a zero-data-retention org, and an interruption closes the socket.
+        llm=openai.responses.LLM(model=MODEL, reasoning={"effort": "low"}, store=False),
         tts=cartesia.TTS(model="sonic-3.6", voice="9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"),
         vad=silero.VAD.load(),
         # The STT already waits for end of turn; LiveKit's 0.5 s on top would be dead air.
