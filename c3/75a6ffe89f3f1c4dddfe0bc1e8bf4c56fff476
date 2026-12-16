@@ -1,0 +1,19 @@
+voice-agent-harnesses/livekit/closed-cascaded/agent.py
+  s_6a3091a9eafa0e::t_d729b4aba1572f 35-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c375a6ffe89f3f1c4dddfe0bc1e8bf4c56fff476",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
