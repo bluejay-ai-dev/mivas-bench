@@ -90,6 +90,27 @@ async def _nudge_until_open(session, opened: asyncio.Event, draining: asyncio.Ev
             return
 
 
+
+def _model_config(workflow: str, sim_id: str | None) -> dict | None:
+    """Per-session model config. REALTIME_URL / REALTIME_API_KEY_ENV point an
+    OpenAI-Realtime-compatible vendor (Fish Audio) at its own endpoint and key."""
+    cfg: dict = {}
+    if os.environ.get("REALTIME_URL"):
+        cfg["url"] = os.environ["REALTIME_URL"]
+    key_env = os.environ.get("REALTIME_API_KEY_ENV")
+    if key_env and os.environ.get(key_env):
+        cfg["api_key"] = os.environ[key_env]
+    if sim_id:
+        cfg["initial_model_settings"] = {
+            "tracing": {
+                "workflow_name": workflow,
+                "group_id": str(sim_id),
+                "metadata": {"bluejay.simulation_result_id": str(sim_id)},
+            }
+        }
+    return cfg or None
+
+
 async def _bridge(ws, model: str, industry: str) -> None:
     industry_dir = industry_path(industry)
     # Must match Realtime tracing.workflow_name pattern ^[A-Za-z0-9_ -]+$
@@ -103,21 +124,7 @@ async def _bridge(ws, model: str, industry: str) -> None:
         utt: str | None = None
         async with await build_from_blueprint(industry_dir, model).run(
             context=ctx,
-            model_config=(
-                {
-                    "initial_model_settings": {
-                        "tracing": {
-                            "workflow_name": workflow,
-                            "group_id": str(sim_id),
-                            "metadata": {
-                                "bluejay.simulation_result_id": str(sim_id),
-                            },
-                        }
-                    }
-                }
-                if sim_id
-                else None
-            ),
+            model_config=_model_config(workflow, sim_id),
         ) as session:
             ctx["session"] = session
             events = tracer.wrap(session) if tracer is not None else session
@@ -219,8 +226,9 @@ def main(model: str | None = None) -> None:
     p.add_argument("--host", default=os.environ.get("CHIRP_HOST", "0.0.0.0"))
     p.add_argument("--port", type=int, default=int(os.environ.get("CHIRP_PORT", "8765")))
     a = p.parse_args()
-    if not a.model or not os.environ.get("OPENAI_API_KEY"):
-        raise SystemExit("need --model/OPENAI_REALTIME_MODEL and OPENAI_API_KEY")
+    key_env = os.environ.get("REALTIME_API_KEY_ENV") or "OPENAI_API_KEY"
+    if not a.model or not os.environ.get(key_env):
+        raise SystemExit(f"need --model/OPENAI_REALTIME_MODEL and {key_env}")
     print(f"ws↔OpenAI {a.model} × {a.industry} :{a.port} auth={bool(_auth())}", flush=True)
 
     async def run() -> None:

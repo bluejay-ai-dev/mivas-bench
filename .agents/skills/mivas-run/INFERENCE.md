@@ -16,6 +16,7 @@ local flows all read from there.
 | `family/runtime` | Where the key comes from | `.env` |
 |---|---|---|
 | `openai/realtime-2.1`, `openai/realtime-2.1-mini` | platform.openai.com → API keys | `OPENAI_API_KEY` |
+| `openai/realtime-fish-1-mini` | fish.audio → API keys | `FISH_API_KEY` |
 | `openai/gpt-live-1` | same key, but the account needs GPT-Live access | `OPENAI_API_KEY` |
 | `gemini/flash-live-3.1`, `gemini/2.5-flash-native-audio` | Google AI Studio key **plus** a LiveKit Cloud project (these are SIP workers, not CHIRP) | `GOOGLE_API_KEY`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` |
 | `aws/nova-sonic-2` | AWS account with Bedrock access to Nova Sonic 2 in the chosen region | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, optional `AWS_SESSION_TOKEN`, `NOVA_SONIC_REGION` |
