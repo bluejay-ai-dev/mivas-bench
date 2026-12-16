@@ -61,6 +61,8 @@ HARNESS_MODELS = {
     "gemini-3.8-live@extended": "gemini-3.8-live-extended-thinking",
     # Phonic bills per conversation minute only (no tokens); see s2s-model-pricing.json
     "phonic-sts@phonic-1-high": "phonic-1",
+    # Hydra bills per session minute; see s2s-model-pricing.json
+    "smallest-hydra@v1.1": "hydra-v1.1",
     # Fish bills $1.20 per session hour, metered on duration (usage carries tokens only)
     "openai-realtime-fish-1-mini": "realtime-1-mini",
 }

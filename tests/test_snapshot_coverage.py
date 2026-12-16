@@ -30,6 +30,7 @@ HOOK_SITES = {
     "phonic": ["report.py"],
     "qwen": ["report.py"],
     "rime": ["report.py"],
+    "smallest": ["hydra/adapters/chirp.py"],
 }
 
 # any one of these means the family reaches capture_final on teardown.
