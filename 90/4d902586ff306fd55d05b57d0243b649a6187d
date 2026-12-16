@@ -1,0 +1,45 @@
+industries/customer-support/tasks/T1-M1/task.json
+  s_6a3091a9eafa0e::t_76440cbe6c097e 74-79
+industries/customer-support/tasks/T2-H2/task.json
+  s_6a3091a9eafa0e::t_ea5d0074fbc511 70-75
+industries/customer-support/tasks/T2-H4/task.json
+  s_6a3091a9eafa0e::t_be352c5bfe12b3 80-85
+industries/customer-support/tasks/T3-H1/task.json
+  s_6a3091a9eafa0e::t_52152cfe4e7370 65-70
+industries/customer-support/tasks/T3-H2/task.json
+  s_6a3091a9eafa0e::t_4d18bb91a60ac4 755-765
+industries/customer-support/tasks/T3-H3/task.json
+  s_6a3091a9eafa0e::t_ec9a44d61404e8 65-70
+industries/customer-support/tasks/T3-H4/task.json
+  s_6a3091a9eafa0e::t_b344da77ad1e3c 68-73
+industries/customer-support/tasks/T3-M1/task.json
+  s_6a3091a9eafa0e::t_85ea2f9705b653 62-72
+industries/customer-support/tasks/T3-M2/task.json
+  s_6a3091a9eafa0e::t_155b2a9e7c60de 65-69
+industries/customer-support/tasks/T3-M3/task.json
+  s_6a3091a9eafa0e::t_6cb0ccb108831d 62-72
+industries/customer-support/tasks/T5-H3/task.json
+  s_6a3091a9eafa0e::t_80bb6bb8fbd262 89-90
+industries/healthcare/tasks/C5-H2/task.json
+  s_6a3091a9eafa0e::t_fcbb6dc80f0e1a 84-89
+industries/legal/tasks/C4-H3/task.json
+  s_6a3091a9eafa0e::t_b14b2784ab91c8 239
+verifiers/verify_task_run.py
+  s_6a3091a9eafa0e::t_3964085bbbc387 504-507,866-868
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "904d902586ff306fd55d05b57d0243b649a6187d",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
