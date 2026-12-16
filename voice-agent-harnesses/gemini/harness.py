@@ -276,6 +276,10 @@ def _tools(
                     bp, _target, hangup, make_llm, scripted,
                     entered_by_handoff=True, chat_ctx=prior,
                 )
+                if os.environ.get("GEMINI_KEEP_PLAYOUT") == "1":
+                    # let "let's get some quick details" finish before the
+                    # specialist's socket starts talking over it
+                    await context.wait_for_playout()
                 # swap explicitly instead of returning the Stage: Gemini cancels
                 # in-flight tool calls on barge-in, and a swap riding that
                 # generation pipeline dies with it, muting the call

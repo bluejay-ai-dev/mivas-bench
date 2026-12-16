@@ -8,6 +8,7 @@ to `TOOL_SERVER_URL`. Bluejay reaches the worker with `connection_type=SIP`.
 | `flash-live-3.1/` | `gemini-3.1-flash-live-preview` |
 | `2.5-flash-native-audio/` | `gemini-2.5-flash-native-audio` |
 | `3.8-live/` | `gemini-3.8-live`; `3.8-live@extended` runs `gemini-3.8-live-extended-thinking` (`GEMINI_THINKING_LEVEL`, default HIGH via variants.json) |
+| `3.8-live@4-live` | `gemini-4-live` (fast mode, no thinking level). `GEMINI_KEEP_PLAYOUT=1` queues server generations instead of cutting them and lets a handoff line finish before the specialist speaks. Tools stay NON_BLOCKING: under BLOCKING, a caller speaking before the deferred tool output lands makes Gemini cancel the call and re-issue the write |
 
 Audio is Gemini's. 3.1 cannot change instructions or tools mid-session, so a
 handoff opens a new Live socket for the target agent. 2.5 can

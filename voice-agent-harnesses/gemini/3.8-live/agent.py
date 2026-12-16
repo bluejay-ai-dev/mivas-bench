@@ -56,12 +56,14 @@ async def _shielded_dispatch(name: str, args: dict[str, Any]) -> dict[str, Any]:
 harness._dispatch = _shielded_dispatch
 
 
-if EXTENDED:
+if EXTENDED or os.environ.get("GEMINI_KEEP_PLAYOUT") == "1":
     # The plugin treats every server-initiated generation as a barge-in and
     # cuts the playout of the previous one (_start_new_generation emits
     # input_speech_started). With extended's multi-generation turns the caller
-    # hears the first words of each generation and nothing else. Queue them
-    # instead; a real barge-in still arrives as server_content.interrupted.
+    # hears the first words of each generation and nothing else; gemini-4-live
+    # starts a filler before its tool result lands and loses the rest of it.
+    # Queue them instead; a real barge-in still arrives as
+    # server_content.interrupted.
     _orig_start = _lk_rt.RealtimeSession._start_new_generation
 
     def _start_without_barge_in(self: Any) -> None:
@@ -73,6 +75,7 @@ if EXTENDED:
 
     _lk_rt.RealtimeSession._start_new_generation = _start_without_barge_in
 
+if EXTENDED:
     # Without scheduling a tool result is consumed WHEN_IDLE, and extended
     # sometimes declares itself idle (turn_complete + interaction_status=IDLE)
     # after a filler without ever speaking the result: measured 55-70 s of
