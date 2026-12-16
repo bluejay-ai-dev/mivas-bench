@@ -47,8 +47,7 @@
       "name": "identify_patient",
       "parameters": {
         "first_name": "Maria",
-        "last_name": "Alvarez",
-        "dob": "1972-06-30"
+        "last_name": "Alvarez"
       }
     },
     {

@@ -30,12 +30,6 @@
       "arguments": {}
     },
     {
-      "name": "get_order",
-      "arguments": {
-        "order_number": "KE-4495108"
-      }
-    },
-    {
       "name": "quote_price_match",
       "arguments": {
         "order_number": "KE-4495108",

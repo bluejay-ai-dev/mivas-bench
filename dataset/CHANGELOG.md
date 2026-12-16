@@ -7,6 +7,19 @@ same result with and without the write-time `created_at` columns. Files are comp
 byte for byte. This file is written by hand; everything else in this folder comes from
 `scripts/export_dataset.py`.
 
+## Export of 2026-12-15 (mivas-bench `d543d1c0ccdd38189dcc3d463a9004fe43d1006a`)
+
+Expected tool calls in three sample tasks now list only what the agent prompts and tool
+schemas ask for. These tasks score differently from earlier revisions.
+
+| Task | Change to `exp_tool_calls` |
+|---|---|
+| Customer support T5-H3 | No separate `get_order` call; `quote_price_match` looks the order up |
+| Healthcare C4-H4 | `identify_patient` without `dob`; `book_cosmetic_consult` without `slot_id` |
+| Healthcare C5-H1 | `identify_patient` without `dob` |
+
+All other rows are unchanged apart from `mivas_bench_commit`.
+
 ## Export of 2026-11-06: public samples only
 
 The published rows drop from 72 per industry to 3 per industry, 9 total: the three hard

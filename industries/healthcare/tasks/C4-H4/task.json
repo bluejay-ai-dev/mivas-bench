@@ -46,8 +46,7 @@
       "name": "identify_patient",
       "parameters": {
         "first_name": "Alice",
-        "last_name": "Romano",
-        "dob": "1995-09-08"
+        "last_name": "Romano"
       }
     },
     {
@@ -95,7 +94,6 @@
     {
       "name": "book_cosmetic_consult",
       "parameters": {
-        "slot_id": "slot_loc_park_ave_1",
         "location_id": "loc_park_ave",
         "provider_id": "prov_chen",
         "start": "2026-08-24T09:00",
