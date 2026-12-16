@@ -63,6 +63,8 @@ HARNESS_MODELS = {
     "phonic-sts@phonic-1-high": "phonic-1",
     # Hydra bills per session minute; see s2s-model-pricing.json
     "smallest-hydra@v1.1": "hydra-v1.1",
+    # Fish bills $1.20 per session hour, metered on duration (usage carries tokens only)
+    "openai-realtime-fish-1-mini": "realtime-1-mini",
 }
 
 MODEL_ALIASES = {

@@ -53,7 +53,7 @@ def pair_env(harness: str, industry: str) -> tuple[dict[str, str], list[str]]:
         "MIVAS_SLUG": slug(harness, industry),
     }
     missing: list[str] = []
-    for alternatives in PROVIDER_KEYS.get(family, []):
+    for alternatives in PROVIDER_KEYS.get(harness) or PROVIDER_KEYS.get(family, []):
         chosen = next((k for k in alternatives if os.environ.get(k, "").strip()), None)
         if chosen:
             env[chosen] = os.environ[chosen].strip()

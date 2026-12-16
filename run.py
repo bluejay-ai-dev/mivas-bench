@@ -37,6 +37,7 @@ def _redact_cmd(cmd: list[str]) -> str:
     out: list[str] = []
     secret_prefixes = tuple(f"--from-literal={k}=" for k in (
         "OPENAI_API_KEY",
+        "FISH_API_KEY",
         "VAPI_API_KEY",
         "RETELL_API_KEY",
         "BLAND_API_KEY",
@@ -442,6 +443,7 @@ def secret_exists() -> bool:
 # Keys synced from the local environment into mivas-secrets (when present).
 _SECRET_ENV_KEYS = (
     "OPENAI_API_KEY",
+    "FISH_API_KEY",
     "VAPI_API_KEY",
     "RETELL_API_KEY",
     "BLAND_API_KEY",

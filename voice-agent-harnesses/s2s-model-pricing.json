@@ -74,6 +74,8 @@
     "phonic-1":                      0.06,
     "_note_hydra": "Smallest AI publishes no Hydra price. Measured on the mivas-bench account credit balance, 2026-12-04: one held 240 s session cost $0.80 and 14 probe sessions (about 6 session minutes) cost $1.17, so about $0.20 per session minute. The console Usage tab lists S2S sessions but no S2S cost rows. Duration minutes are the billing basis.",
     "hydra-v1.1":                    0.20,
+    "_note_realtime-1-mini": "Fish Realtime-1 Mini bills $1.20 per session hour (= $0.02/min), from session.created until close (https://docs.fish.audio/api-reference/endpoint/websocket/realtime). Usage reports token counts only, so cost is minutes x rate.",
+    "realtime-1-mini":               0.02,
     "grok-voice-latest":             0.08,
     "grok-voice-think-fast-2.0":     0.08,
     "grok-voice-3.0":                0.08,

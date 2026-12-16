@@ -303,11 +303,51 @@ def _minute_datetime(value: Any) -> Any:
     return parsed.strftime("%Y-%m-%dT%H:%M")
 
 
+_NUM_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen".split())}
+_NUM_WORDS.update({w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)})
+
+
+def _words_number(text: str) -> int | None:
+    """'three hundred ninety nine' -> 399; None if any word is not a number word."""
+    total = current = 0
+    words = [w for w in re.split(r"[\s-]+", text) if w and w != "and"]
+    if not words:
+        return None
+    for w in words:
+        if w in _NUM_WORDS:
+            current += _NUM_WORDS[w]
+        elif w == "hundred":
+            current = (current or 1) * 100
+        elif w == "thousand":
+            total += (current or 1) * 1000
+            current = 0
+        else:
+            return None
+    return total + current
+
+
+def _words_amount(text: str) -> float | None:
+    """'three hundred ninety nine dollars and ninety nine cents' -> 399.99 (amount spoken as words)."""
+    text = re.sub(r"[^a-z\s-]", " ", text.casefold())
+    m = re.fullmatch(r"\s*(.*?)\s*dollars?(?:\s+and)?(?:\s+(.*?)\s*cents?)?\s*", text)
+    if not m:
+        return None
+    dollars = _words_number(m.group(1))
+    cents = _words_number(m.group(2)) if m.group(2) else 0
+    if dollars is None or cents is None or cents > 99:
+        return None
+    return dollars + cents / 100
+
+
 def _canon_amount(value: str) -> str:
-    """'$399.99' / '399.99 dollars' / '399.99' are one amount the caller stated."""
+    """'$399.99' / '399.99 dollars' / '399.99' / 'three hundred ninety nine dollars and
+    ninety nine cents' are one amount the caller stated."""
     m = re.search(r"\d[\d,]*(?:\.\d+)?", value)
     if not m:
-        return value.strip().casefold()
+        spoken = _words_amount(value)
+        return f"{spoken:.2f}" if spoken is not None else value.strip().casefold()
     return f"{float(m.group(0).replace(',', '')):.2f}"
 
 
@@ -757,6 +797,9 @@ def _values_equal(key: str, expected: Any, actual: Any) -> bool:
     if key == "order_number" and isinstance(expected, str) and isinstance(actual, str):
         # the orders tools accept KE-4483316, KE4483316 and "KE 4483316" as one order
         return re.sub(r"[^0-9A-Za-z]", "", expected).upper() == re.sub(r"[^0-9A-Za-z]", "", actual).upper()
+    if key == "amount" and isinstance(expected, str) and isinstance(actual, str):
+        # report_scam_contact / check_subscription_charge take the amount as free text
+        return _canon_amount(expected) == _canon_amount(actual)
     if isinstance(expected, bool) or isinstance(actual, bool):
         return expected is actual
     if isinstance(expected, (int, float)) or isinstance(actual, (int, float)):
@@ -791,9 +834,10 @@ def _calls_match(
     schemas: dict[str, Any] | None,
     industry: str | None = None,
 ) -> bool:
-    if str(expected.get("name") or "") != str(actual.get("name") or ""):
+    # "a|b" in an answer key accepts either tool (the prompt allows both).
+    if str(actual.get("name") or "") not in str(expected.get("name") or "").split("|"):
         return False
-    tool = (schemas or {}).get(str(expected.get("name") or ""))
+    tool = (schemas or {}).get(str(actual.get("name") or ""))
     exp_params = {
         key: value for key, value in _params_of(expected).items()
         if _present_nonempty(value)
@@ -803,8 +847,11 @@ def _calls_match(
     # empty Bluejay parameters) → name-only hit. do not invent schema demands.
     if not exp_params or not act_params:
         return True
+    alternate = "|" in str(expected.get("name") or "")
     for key, exp_value in exp_params.items():
         if industry == "legal" and key == "reason":
+            continue
+        if alternate and tool is not None and key not in _schema_keys(tool):
             continue
         prop = _prop_schema(tool, key)
         if _is_prose_arg(key, prop, industry):
@@ -812,7 +859,7 @@ def _calls_match(
                 return False
             continue
         if key not in act_params:
-            default = _omitted_default(str(expected.get("name") or ""), key, act_params)
+            default = _omitted_default(str(actual.get("name") or ""), key, act_params)
             if default is _NO_DEFAULT or not _values_equal(key, exp_value, default):
                 return False
             continue
@@ -945,7 +992,7 @@ def _forbidden_extra_calls(
     """Healthcare confirmation SMS is scored as required or forbidden, never optional."""
     if industry != "healthcare":
         return []
-    expected_names = {str(call.get("name") or "") for call in exp_calls}
+    expected_names = {name for call in exp_calls for name in str(call.get("name") or "").split("|")}
     if "send_sms" in expected_names:
         return []
     if any(str(call.get("name") or "") == "send_sms" for call in act_calls):

@@ -638,7 +638,9 @@ def test_healthcare_expected_params_match_schema() -> None:
                 prop = props[key]
                 items = prop.get("items") if isinstance(prop.get("items"), dict) else {}
                 if prop.get("enum") is not None:
-                    assert value in prop["enum"], f"{path.parent.name} {call['name']}.{key}={value!r}"
+                    options = value["any_of"] if isinstance(value, dict) and "any_of" in value else [value]
+                    for option in options:
+                        assert option in prop["enum"], f"{path.parent.name} {call['name']}.{key}={option!r}"
                 if items.get("enum") is not None:
                     for item in value:
                         assert item in items["enum"], f"{path.parent.name} {call['name']}.{key}={item!r}"

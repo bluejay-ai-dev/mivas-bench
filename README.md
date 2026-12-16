@@ -82,7 +82,7 @@ tool adherence AND handoff adherence AND database-state adherence
 
 All three applicable verifiers must pass. A successful database write cannot conceal an incorrect route, and a correct handoff cannot conceal a missing tool call. This separation also produces component-level feedback for multi-step tasks, exposing whether a failure arose from action selection, agent routing, or state mutation rather than collapsing the interaction into a single opaque judgment.
 
-The verifier matches expected tools by name and constrained arguments, checks the expected handoffs as an ordered path, and compares final state over the industry's write-bearing tables. Transcript quality, audio behavior, latency, and cost remain diagnostic evidence. They do not substitute for deterministic task correctness.
+The verifier matches expected tools by name and constrained arguments (a key may name two interchangeable tools, and dollar amounts match whether written as digits or words), checks the expected handoffs as an ordered path, and compares final state over the industry's write-bearing tables. Transcript quality, audio behavior, latency, and cost remain diagnostic evidence. They do not substitute for deterministic task correctness.
 
 ### Pass@1 and Pass<sup>5</sup>
 
@@ -249,10 +249,10 @@ Harnesses translate the MIVAS blueprint into provider-specific runtimes. Native 
 
 | Status | Runtime |
 | ------ | ------- |
-| Native S2S | [OpenAI GPT-Live 1](voice-agent-harnesses/openai/gpt-live-1/), [OpenAI Realtime 2.1 and 2.1 Mini](voice-agent-harnesses/openai/), [Gemini 3.8 Live, 3.8 Live Extended Thinking, Flash Live 3.1 and 2.5 Flash Native Audio](voice-agent-harnesses/gemini/), [Amazon Nova Sonic 2](voice-agent-harnesses/aws/), [Grok Voice](voice-agent-harnesses/grok/), [Qwen Audio Realtime](voice-agent-harnesses/qwen/), [Phonic 1](voice-agent-harnesses/phonic/), [Rime Prism](voice-agent-harnesses/rime/), [Smallest AI Hydra](voice-agent-harnesses/smallest/) |
+| Native S2S | [OpenAI GPT-Live 1](voice-agent-harnesses/openai/gpt-live-1/), [OpenAI Realtime 2.1 and 2.1 Mini](voice-agent-harnesses/openai/), [Gemini 3.8 Live, 3.8 Live Extended Thinking, Flash Live 3.1 and 2.5 Flash Native Audio](voice-agent-harnesses/gemini/), [Amazon Nova Sonic 2](voice-agent-harnesses/aws/), [Grok Voice](voice-agent-harnesses/grok/), [Qwen Audio Realtime](voice-agent-harnesses/qwen/), [Phonic 1](voice-agent-harnesses/phonic/), [Rime Prism](voice-agent-harnesses/rime/), [Fish Realtime-1 Mini](voice-agent-harnesses/openai/realtime-fish-1-mini/), [Smallest AI Hydra](voice-agent-harnesses/smallest/) |
 | Cascaded baseline | [LiveKit Cascaded](voice-agent-harnesses/livekit/) with Deepgram Flux, GPT-4.1, and ElevenLabs |
 
-The eight-runtime Pass<sup>5</sup> matrix covers every runtime above except GPT-Live 1, which has landed and passes an end-to-end smoke but is not yet scored. Phonic 1 was scored after that matrix was released; its results are on the leaderboard. See the [harness contract](voice-agent-harnesses/README.md) for the provider adapter, tool dispatch, handoff, and session requirements.
+The eight-runtime Pass<sup>5</sup> matrix covers every runtime above except GPT-Live 1, which has landed and passes an end-to-end smoke but is not yet scored. Phonic 1 and Fish Realtime-1 Mini were scored after that matrix was released; their results are on the leaderboard. See the [harness contract](voice-agent-harnesses/README.md) for the provider adapter, tool dispatch, handoff, and session requirements.
 
 ## Quick start
 
