@@ -1,0 +1,157 @@
+.env.example
+  s_6a3091a9eafa0e::t_bac466778b3940 164
+dataset/README.md
+  s_6a3091a9eafa0e::t_02044c99a5a2a0 18,51
+dataset/customer-support/tasks.jsonl
+  s_6a3091a9eafa0e::t_1c20ae6c61a91a 1-72
+dataset/healthcare/tasks.jsonl
+  s_6a3091a9eafa0e::t_1345f542841c30 1-72
+dataset/legal/tasks.jsonl
+  s_6a3091a9eafa0e::t_583e83f71e4537 1-72
+industries/customer-support/tasks/T1-E1-BG/task.json
+  s_6a3091a9eafa0e::t_567078978c3a67 14
+industries/customer-support/tasks/T1-E1-SIG/task.json
+  s_6a3091a9eafa0e::t_0ba8f48c0e1e0c 14
+industries/customer-support/tasks/T1-E1/task.json
+  s_6a3091a9eafa0e::t_74f59a38fefcd0 14
+industries/customer-support/tasks/T1-H1/task.json
+  s_6a3091a9eafa0e::t_09f8cccf671674 70-80
+industries/customer-support/tasks/T1-H2/task.json
+  s_6a3091a9eafa0e::t_3d98c5c9c00ca2 71-81
+industries/customer-support/tasks/T1-H3/task.json
+  s_6a3091a9eafa0e::t_df6a95d10a6d96 70-80
+industries/customer-support/tasks/T1-M1/task.json
+  s_6a3091a9eafa0e::t_403ffb59c98082 69-79
+industries/customer-support/tasks/T1-M3/task.json
+  s_6a3091a9eafa0e::t_ad770dd3694879 63-73
+industries/customer-support/tasks/T1-M4/task.json
+  s_6a3091a9eafa0e::t_6b5b643a4fef6f 63-73
+industries/customer-support/tasks/T2-E1-BG/solution/oracle.json
+  s_6a3091a9eafa0e::t_9c2f39251e1813 5
+industries/customer-support/tasks/T2-E1-BG/task.json
+  s_6a3091a9eafa0e::t_7a680825a5f2cb 12
+industries/customer-support/tasks/T2-E1-SIG/solution/oracle.json
+  s_6a3091a9eafa0e::t_e79f93c96c69e9 5
+industries/customer-support/tasks/T2-E1-SIG/task.json
+  s_6a3091a9eafa0e::t_fdbefefbc20d2d 12
+industries/customer-support/tasks/T2-E1/solution/oracle.json
+  s_6a3091a9eafa0e::t_8ca468c1c48e0e 5
+industries/customer-support/tasks/T2-E1/task.json
+  s_6a3091a9eafa0e::t_021cdb80afee85 12
+industries/customer-support/tasks/T2-H2/task.json
+  s_6a3091a9eafa0e::t_bf94b886e35bc5 70-75
+industries/customer-support/tasks/T2-H4/task.json
+  s_6a3091a9eafa0e::t_65d4998326fa0b 80-85
+industries/customer-support/tasks/T3-H1/task.json
+  s_6a3091a9eafa0e::t_52760ecdd887b3 65-70
+industries/customer-support/tasks/T3-H2/task.json
+  s_6a3091a9eafa0e::t_ce9675c12e34eb 755-765
+industries/customer-support/tasks/T3-H3/task.json
+  s_6a3091a9eafa0e::t_cf72df966b7f0f 65-70
+industries/customer-support/tasks/T3-H4/task.json
+  s_6a3091a9eafa0e::t_99d4da34231cfd 68-73
+industries/customer-support/tasks/T3-M1/task.json
+  s_6a3091a9eafa0e::t_cdf5bc0287e266 62-72
+industries/customer-support/tasks/T3-M2/task.json
+  s_6a3091a9eafa0e::t_2b64d1ebc85491 65-69
+industries/customer-support/tasks/T3-M3/task.json
+  s_6a3091a9eafa0e::t_6d4f29ef1038b5 62-72
+industries/customer-support/tasks/T4-E1-BG/solution/oracle.json
+  s_6a3091a9eafa0e::t_9e5cffe373f74b 5
+industries/customer-support/tasks/T4-E1-BG/task.json
+  s_6a3091a9eafa0e::t_b0bb03daffb4df 12
+industries/customer-support/tasks/T4-E1-SIG/solution/oracle.json
+  s_6a3091a9eafa0e::t_d462b917209533 5
+industries/customer-support/tasks/T4-E1-SIG/task.json
+  s_6a3091a9eafa0e::t_12182109b1e390 12
+industries/customer-support/tasks/T4-E1/solution/oracle.json
+  s_6a3091a9eafa0e::t_b0ebb9921a3c8d 5
+industries/customer-support/tasks/T4-E1/task.json
+  s_6a3091a9eafa0e::t_1edba3eb464f7b 12
+industries/customer-support/tasks/T4-E2/task.json
+  s_6a3091a9eafa0e::t_67ed4d6d5ce913 14
+industries/customer-support/tasks/T5-H2/task.json
+  s_6a3091a9eafa0e::t_46daa8ad2a8ce1 60
+industries/customer-support/tasks/T5-H3/task.json
+  s_6a3091a9eafa0e::t_0b87a576aaf3c1 89-90
+industries/customer-support/tasks/T5-M1/task.json
+  s_6a3091a9eafa0e::t_88ca30cff8ec6a 60
+industries/customer-support/tasks/T5-M2/task.json
+  s_6a3091a9eafa0e::t_7774f2b9ef5195 82-95
+industries/healthcare/tasks/C2-H3/task.json
+  s_6a3091a9eafa0e::t_11b7201bcfe01d 50
+industries/healthcare/tasks/C4-H2/task.json
+  s_6a3091a9eafa0e::t_4c290bd10d36a8 49
+industries/healthcare/tasks/C4-H3/task.json
+  s_6a3091a9eafa0e::t_2e48c29b5c6a27 49
+industries/healthcare/tasks/C4-H4/task.json
+  s_6a3091a9eafa0e::t_4ba93ad1ecf731 49
+industries/healthcare/tasks/C5-H1/task.json
+  s_6a3091a9eafa0e::t_a0136d2ee6bd07 50
+industries/healthcare/tasks/C5-H2/task.json
+  s_6a3091a9eafa0e::t_af5e4b71e36646 84-89
+industries/healthcare/tasks/C5-H3/task.json
+  s_6a3091a9eafa0e::t_cfbd47fbb04bc8 49
+industries/healthcare/tasks/R-E2/task.json
+  s_6a3091a9eafa0e::t_66114e88b9998d 23-28
+industries/healthcare/tasks/R-H1/task.json
+  s_6a3091a9eafa0e::t_5e0793d8d76d82 54
+industries/healthcare/tasks/R-H3/task.json
+  s_6a3091a9eafa0e::t_c73097e9e39ef0 54
+industries/legal/tasks/C4-H3/task.json
+  s_6a3091a9eafa0e::t_93713706512b5f 239
+k8s/deployment.yaml
+  s_6a3091a9eafa0e::t_e18ad56ebd769d 88-93
+k8s/secret.example.yaml
+  s_6a3091a9eafa0e::t_0366202d8ce288 17
+run.py
+  s_6a3091a9eafa0e::t_6f0da841a8851a 40,450
+runtime/entrypoint.sh
+  s_6a3091a9eafa0e::t_72d1a7b553a285 34
+scripts/eval_costs.py
+  s_6a3091a9eafa0e::t_7ab1e12b617815 71-72
+scripts/runbook.py
+  s_6a3091a9eafa0e::t_c9d0f288855c0d 75
+tests/test_dockerfiles.py
+  s_6a3091a9eafa0e::t_474780c7873a39 15-16
+tests/test_tasks_to_digital_humans.py
+  s_6a3091a9eafa0e::t_cecd2a1448c1de 625-627
+tests/test_verify_task_run.py
+  s_6a3091a9eafa0e::t_dc24d45dac4176 924-944
+verifiers/expected_final_state.py
+  s_6a3091a9eafa0e::t_5b2c7e95befbad 174-177,237
+verifiers/oracle_recipes.py
+  s_6a3091a9eafa0e::t_e0d92fdf09947f 106
+verifiers/verify_task_run.py
+  s_6a3091a9eafa0e::t_873cf148a47913 306-343,345-346,349-350,504-507,804-806,841-842,844,854,858-859,866-869,1002
+voice-agent-harnesses/openai/README.md
+  s_6a3091a9eafa0e::t_2c449af4b8cc64 9
+voice-agent-harnesses/openai/adapters/chirp.py
+  s_6a3091a9eafa0e::t_d8907230c7f465 93-113,127,229-231
+voice-agent-harnesses/openai/realtime-fish-1-mini/Dockerfile
+  s_6a3091a9eafa0e::t_c14f66e76671a4 1-66
+voice-agent-harnesses/openai/realtime-fish-1-mini/README.md
+  s_6a3091a9eafa0e::t_3397d69cb70b39 1-18
+voice-agent-harnesses/openai/realtime-fish-1-mini/adapters/chirp.py
+  s_6a3091a9eafa0e::t_08872d159268f2 1-11
+voice-agent-harnesses/openai/realtime-fish-1-mini/agent.py
+  s_6a3091a9eafa0e::t_4fef117ab056c9 1-57
+voice-agent-harnesses/s2s-model-pricing.json
+  s_6a3091a9eafa0e::t_baf0d154dcc6a2 102-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97d769c153887aa222a09c38a9eac5b38101b585",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
