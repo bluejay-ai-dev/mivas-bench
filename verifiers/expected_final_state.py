@@ -234,7 +234,7 @@ def replay_case(
     prior: dict[str, Any] | None = None
 
     for call in dh.get("expected_tool_calls") or []:
-        name = str(call.get("name") or "").strip()
+        name = str(call.get("name") or "").strip().split("|")[0]  # "a|b" keys: replay the first
         if not name:
             continue
         if is_harness_native(name, flags):

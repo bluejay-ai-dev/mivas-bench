@@ -859,7 +859,7 @@ def _calls_match(
                 return False
             continue
         if key not in act_params:
-            default = _omitted_default(str(expected.get("name") or ""), key, act_params)
+            default = _omitted_default(str(actual.get("name") or ""), key, act_params)
             if default is _NO_DEFAULT or not _values_equal(key, exp_value, default):
                 return False
             continue
@@ -992,7 +992,7 @@ def _forbidden_extra_calls(
     """Healthcare confirmation SMS is scored as required or forbidden, never optional."""
     if industry != "healthcare":
         return []
-    expected_names = {str(call.get("name") or "") for call in exp_calls}
+    expected_names = {name for call in exp_calls for name in str(call.get("name") or "").split("|")}
     if "send_sms" in expected_names:
         return []
     if any(str(call.get("name") or "") == "send_sms" for call in act_calls):

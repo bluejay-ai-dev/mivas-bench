@@ -934,3 +934,17 @@ def test_amount_spoken_as_words_matches_digits() -> None:
     assert vtr._canon_amount(spoken) == "399.99"
     assert vtr._values_equal("amount", {"any_of": ["399.99", "$399.99"]}, spoken)
     assert not vtr._values_equal("amount", "399.99", "three hundred ninety eight dollars")
+
+
+def test_either_tool_key_matches_both_names() -> None:
+    key = {"name": "get_fee|send_sms", "parameters": {"fee": "delivery"}}
+    schemas = {
+        "get_fee": {"parameters": {"properties": {"fee": {"type": "string"}}}},
+        "send_sms": {"parameters": {"properties": {"to": {"type": "string"}}}},
+    }
+    sms = {"name": "send_sms", "parameters": {"to": "x"}}
+    assert vtr._calls_match(key, {"name": "get_fee", "parameters": {"fee": "delivery"}}, schemas)
+    assert not vtr._calls_match(key, {"name": "get_fee", "parameters": {"fee": "membership"}}, schemas)
+    assert vtr._calls_match(key, sms, schemas)
+    assert not vtr._calls_match(key, {"name": "get_order", "parameters": {"to": "x"}}, schemas)
+    assert vtr._forbidden_extra_calls([key], [sms], "healthcare") == []
