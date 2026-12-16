@@ -76,12 +76,6 @@
       }
     },
     {
-      "name": "add_intake_note",
-      "parameters": {
-        "note": "Caller still has the HR email about the safety violations."
-      }
-    },
-    {
       "name": "send_intake_packet",
       "parameters": {
         "channel": "email"
@@ -242,13 +236,7 @@
         "summary": "Retaliation after safety report."
       }
     ],
-    "intake_notes": [
-      {
-        "id": 1,
-        "caller_id": "c_new",
-        "note": "Caller still has the HR email about the safety violations."
-      }
-    ],
+    "intake_notes": [],
     "documents": [
       {
         "caller_id": "c_new",

@@ -501,6 +501,10 @@ def office_states_match(expected: Any, actual: Any, industry: str | None = None)
     escalations still require empty actual. Empty expected messages, intake_notes,
     documents, holds, and evaluations allow extra live rows (packets, optional notes,
     and a booking after intake is already complete)."""
+    # `alternates`: table overrides for other end states that are also correct
+    for alt in (expected.get("alternates") or []) if isinstance(expected, dict) else []:
+        if office_states_match({**expected, **alt, "alternates": None}, actual, industry):
+            return True
     exp = office_canonical(expected, industry)
     act = office_canonical(actual, industry)
     if industry == "healthcare":
@@ -859,6 +863,9 @@ def _calls_match(
                 return False
             continue
         if key not in act_params:
+            # null in an any_of: the argument is optional and may be left out
+            if isinstance(exp_value, dict) and None in (exp_value.get("any_of") or []):
+                continue
             default = _omitted_default(str(actual.get("name") or ""), key, act_params)
             if default is _NO_DEFAULT or not _values_equal(key, exp_value, default):
                 return False

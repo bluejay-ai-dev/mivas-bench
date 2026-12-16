@@ -60,12 +60,6 @@
       }
     },
     {
-      "name": "add_intake_note",
-      "arguments": {
-        "note": "Caller still has the HR email about the safety violations."
-      }
-    },
-    {
       "name": "send_intake_packet",
       "arguments": {
         "channel": "email"
