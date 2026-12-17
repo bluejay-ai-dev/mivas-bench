@@ -1,0 +1,19 @@
+voice-agent-harnesses/meta/muse-realtime-voice/test_muse.py
+  s_2763f25fb7433e::t_bff4e029c46991 202-227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44a534bc065af759d255341c9210b3d77325bfbe",
+  "prompts": {},
+  "sessions": {
+    "s_2763f25fb7433e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3524134c-eb46-43de-bac2-41c847a7ecf8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
