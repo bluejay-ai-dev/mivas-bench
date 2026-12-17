@@ -36,8 +36,15 @@ from livekit.plugins.google.realtime import realtime_api as _lk_rt  # noqa: E402
 import harness  # noqa: E402
 
 MODEL = os.environ.get("GEMINI_LIVE_MODEL", "gemini-3.8-live")
-EXTENDED = "extended" in MODEL
+THINKING_LEVEL = os.environ.get("GEMINI_THINKING_LEVEL", "").strip().upper()
+# gemini-live-1 above MINIMAL follows the same wire rules as extended thinking:
+# no function response scheduling, NON_BLOCKING tools, several generations a turn
+EXTENDED = "extended" in MODEL or THINKING_LEVEL not in ("", "MINIMAL")
 AGENT_NAME = "mivas-gemini-3-8-live"
+if EXTENDED and "live-1" in MODEL:
+    # with thinking on, gemini-live-1 ignores a bare "." on half the calls and
+    # the line opens in silence; words make it speak every time
+    harness.KICK_TEXT = "Speak to the caller now."
 
 _orig_dispatch = harness._dispatch
 
@@ -90,6 +97,8 @@ if EXTENDED:
 
     def _track_status(self: Any, server_content: Any) -> None:
         self._mivas_active_at = asyncio.get_event_loop().time()
+        if server_content.output_transcription and server_content.output_transcription.text:
+            self._mivas_kick = None  # it answered the kick
         if server_content.input_transcription and server_content.input_transcription.text:
             self._mivas_caller_at = self._mivas_active_at
         if server_content.turn_complete:
@@ -99,6 +108,30 @@ if EXTENDED:
         _orig_server_content(self, server_content)
 
     _lk_rt.RealtimeSession._handle_server_content = _track_status
+    _orig_tool_calls = _lk_rt.RealtimeSession._handle_tool_calls
+
+    def _track_tools(self: Any, tool_call: Any) -> None:
+        self._mivas_kick = None
+        _orig_tool_calls(self, tool_call)
+
+    _lk_rt.RealtimeSession._handle_tool_calls = _track_tools
+
+    async def _kick_again_if_unanswered(self: Any, text: str, sent_at: float) -> None:
+        # A kick sometimes ends in an empty turn, or the caller's "Okay." over
+        # the handoff cancels it: the new specialist is then silent until the
+        # caller asks "are you still there?" a minute later. Same words, once.
+        while getattr(self, "_mivas_kick", None) == text and not self._msg_ch.closed:
+            await asyncio.sleep(0.5)
+            now = asyncio.get_event_loop().time()
+            ended = getattr(self, "_mivas_status_at", 0.0) > sent_at
+            thinking = getattr(self, "_mivas_status", "") == "IN_PROGRESS"
+            quiet = now - max(sent_at, getattr(self, "_mivas_active_at", 0.0))
+            if getattr(self, "_mivas_kick", None) == text and (
+                (ended and not thinking and quiet >= 3.0) or quiet >= 12.0
+            ):
+                self._mivas_kick = None
+                harness.logger.info("no answer to a kick after %.0fs: kicking again", now - sent_at)
+                _orig_send(self, genai_types.LiveClientRealtimeInput(text=text))
 
     async def _force_turn_when_idle(self: Any, sent_at: float) -> None:
         deadline = sent_at + float(os.environ.get("GEMINI_FORCE_TURN_MAX_S", "45"))
@@ -126,6 +159,11 @@ if EXTENDED:
                 return
 
     def _send_and_watch(self: Any, event: Any) -> None:
+        if isinstance(event, genai_types.LiveClientRealtimeInput) and event.text:
+            self._mivas_kick = event.text  # only harness.kick sends text
+            asyncio.ensure_future(
+                _kick_again_if_unanswered(self, event.text, asyncio.get_event_loop().time())
+            )
         if isinstance(event, genai_types.LiveClientToolResponse) and event.function_responses:
             # the plugin declares 3.8 tools NON_BLOCKING and then marks a result
             # that needs no reply SILENT; extended closes the socket on any
@@ -144,10 +182,10 @@ def _llm(instructions: str) -> Any:
     if EXTENDED:
         model_kw: dict[str, Any] = {
             "thinking_config": genai_types.ThinkingConfig(
-                thinking_level=genai_types.ThinkingLevel(
-                    os.environ.get("GEMINI_THINKING_LEVEL", "LOW")
-                )
-            )
+                thinking_level=genai_types.ThinkingLevel(THINKING_LEVEL or "LOW")
+            ),
+            # the plugin's default for 3.8; thinking rejects BLOCKING tools
+            "tool_behavior": genai_types.Behavior.NON_BLOCKING,
         }
     else:
         # default WHEN_IDLE holds the tool response until the input stream

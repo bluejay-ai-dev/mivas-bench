@@ -10,5 +10,10 @@
   "live-1": {
     "GEMINI_LIVE_MODEL": "gemini-live-1",
     "GEMINI_KEEP_PLAYOUT": "1"
+  },
+  "live-1-high": {
+    "GEMINI_LIVE_MODEL": "gemini-live-1",
+    "GEMINI_KEEP_PLAYOUT": "1",
+    "GEMINI_THINKING_LEVEL": "HIGH"
   }
 }

@@ -142,6 +142,9 @@ def speak_first(instructions: str, line: str) -> str:
     return instructions.rstrip() + f'\n\nThe call just connected. Speak first. Greet the caller with: "{line}"'
 
 
+KICK_TEXT = "."
+
+
 def kick(session: AgentSession, text: str) -> None:
     """3.1 treats client_content as history only (initial_history_in_client_content),
     so completed turns never generate. Realtime text input does."""
@@ -279,7 +282,12 @@ def _tools(
                 if os.environ.get("GEMINI_KEEP_PLAYOUT") == "1":
                     # let "let's get some quick details" finish before the
                     # specialist's socket starts talking over it
-                    await context.wait_for_playout()
+                    try:
+                        await context.wait_for_playout()
+                    except asyncio.CancelledError:
+                        # a barge-in on that line cancels this call; swap anyway
+                        context.session.update_agent(stage)
+                        raise
                 # swap explicitly instead of returning the Stage: Gemini cancels
                 # in-flight tool calls on barge-in, and a swap riding that
                 # generation pipeline dies with it, muting the call
@@ -411,7 +419,7 @@ async def run_call(
         # the greeting is pinned in the connect-time instructions (speak_first);
         # quoting it here reads as the other party's line and the model answers
         # it instead of speaking it (role inversion)
-        kick(session, ".")
+        kick(session, KICK_TEXT)
     else:
         # greeting is pinned in the start agent's system prompt (speak_first)
         session.generate_reply()
