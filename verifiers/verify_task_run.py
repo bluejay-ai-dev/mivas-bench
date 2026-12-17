@@ -351,7 +351,9 @@ def _canon_amount(value: str) -> str:
     return f"{float(m.group(0).replace(',', '')):.2f}"
 
 
-_NO_PAYMENT = frozenset({"", "none", "not stated", "not requested", "no", "n/a", "na", "nothing"})
+_NO_PAYMENT = frozenset({"", "none", "not stated", "not requested", "no", "n/a", "na", "nothing",
+                         "unknown", "not specified", "unspecified", "unknown or not specified",
+                         "none stated", "none requested", "none specified", "null"})
 
 
 def _canon_payment(value: str) -> str:
@@ -361,6 +363,11 @@ def _canon_payment(value: str) -> str:
     if text in _NO_PAYMENT:
         return "none"
     return re.sub(r"s\b", "", text)
+
+
+def _canon_brand(value: str) -> str:
+    """'TechCrew' and 'Tech Crew' are one spoken brand."""
+    return re.sub(r"[^a-z0-9]", "", value.casefold())
 
 
 def _canon_row(row: Any, industry: str | None = None) -> Any:
@@ -389,6 +396,8 @@ def _canon_row(row: Any, industry: str | None = None) -> Any:
             out[key] = _canon_amount(value)
         elif isinstance(value, str) and key == "payment_requested":
             out[key] = _canon_payment(value)
+        elif isinstance(value, str) and key == "claimed_brand":
+            out[key] = _canon_brand(value)
         elif isinstance(value, str):
             # collapse T15:30 vs T15:30:00 first; casefold after so dump seconds
             # cannot disagree with a minute-precision seed.
@@ -804,6 +813,8 @@ def _values_equal(key: str, expected: Any, actual: Any) -> bool:
     if key == "amount" and isinstance(expected, str) and isinstance(actual, str):
         # report_scam_contact / check_subscription_charge take the amount as free text
         return _canon_amount(expected) == _canon_amount(actual)
+    if key == "claimed_brand" and isinstance(expected, str) and isinstance(actual, str):
+        return _canon_brand(expected) == _canon_brand(actual)
     if isinstance(expected, bool) or isinstance(actual, bool):
         return expected is actual
     if isinstance(expected, (int, float)) or isinstance(actual, (int, float)):
