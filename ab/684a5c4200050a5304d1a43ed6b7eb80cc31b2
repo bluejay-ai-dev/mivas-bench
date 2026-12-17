@@ -1,0 +1,33 @@
+industries/customer-support/tasks/R-M2/task.json
+  s_6a3091a9eafa0e::t_2462b57ed83bea 733-743
+industries/customer-support/tasks/T2-E2/task.json
+  s_6a3091a9eafa0e::t_89661844d9f48e 14
+industries/healthcare/tasks/C1-H1/task.json
+  s_6a3091a9eafa0e::t_57792ea2a5a785 94-104
+industries/healthcare/tasks/C3-H4/task.json
+  s_6a3091a9eafa0e::t_73d8cc1abc619d 430-480
+industries/healthcare/tasks/R-H2/task.json
+  s_6a3091a9eafa0e::t_6b0a560cc915fd 76-81
+tests/test_tasks_to_digital_humans.py
+  s_6a3091a9eafa0e::t_e9091509abe0ce 460,629-630
+tests/test_verify_task_run.py
+  s_6a3091a9eafa0e::t_e21feb7bca5201 945-960
+verifiers/verify_task_run.py
+  s_6a3091a9eafa0e::t_b5fc15dbe46f91 354-356,368-372,399-400,816-817
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab684a5c4200050a5304d1a43ed6b7eb80cc31b2",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
