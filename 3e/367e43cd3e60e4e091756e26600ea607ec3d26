@@ -1,0 +1,18 @@
+tests/test_verify_task_run.py
+  h_bbe1a3ca680b9f 937-950
+verifiers/expected_final_state.py
+  h_bbe1a3ca680b9f 237
+verifiers/verify_task_run.py
+  h_bbe1a3ca680b9f 862,995
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e367e43cd3e60e4e091756e26600ea607ec3d26",
+  "prompts": {},
+  "humans": {
+    "h_bbe1a3ca680b9f": {
+      "author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
