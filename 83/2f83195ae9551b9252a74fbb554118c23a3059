@@ -1,0 +1,25 @@
+voice-agent-harnesses/smallest/README.md
+  s_6a3091a9eafa0e::t_32dbb540aaec1e 7,72
+voice-agent-harnesses/smallest/harness.py
+  s_6a3091a9eafa0e::t_eb7c8aaea15888 43-44,158,237,259
+voice-agent-harnesses/smallest/hydra/adapters/chirp.py
+  s_6a3091a9eafa0e::t_a3ea628fc0ab5a 261
+voice-agent-harnesses/smallest/hydra/variants.json
+  s_6a3091a9eafa0e::t_ddc51c88901f9f 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "832f83195ae9551b9252a74fbb554118c23a3059",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
