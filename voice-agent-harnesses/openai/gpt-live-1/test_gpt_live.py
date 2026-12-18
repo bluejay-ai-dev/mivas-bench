@@ -222,3 +222,18 @@ def test_backend_tools_are_not_strict() -> None:
         for stage in pack.stages.values():
             for tool in stage.responses_tools():
                 assert tool["strict"] is False, (industry, stage.name, tool["name"])
+
+
+
+def test_input_pacer_holds_live_api_rate_limit(monkeypatch):
+    """A 10 s burst delivered at once is spread so input never runs ahead of 1.2x real time + 5 s."""
+    clock = [0.0]
+    monkeypatch.setattr(live_mod.time, "monotonic", lambda: clock[0])
+    s = LiveSession.__new__(LiveSession)
+    s._input_tokens, s._input_tokens_t = live_mod.INPUT_BURST_S, 0.0
+    sent = 0.0
+    for _ in range(500):  # 500 x 20 ms frames, all available at t=0
+        clock[0] += s._take_input(0.02)  # the sender sleeps this long, then sends
+        sent += 0.02
+        assert sent <= 1.2 * clock[0] + 5.0 + 1e-9
+    assert clock[0] > 0  # the burst was actually delayed

@@ -16,7 +16,7 @@ different product and wire contract).
 ## Variants
 
 `variants.json` pins the backend Responses model and reasoning effort per variant; the
-live model is always `gpt-live-1` and the image is shared. Deploy as
+live model is `gpt-live-1` unless the variant sets `GPT_LIVE_MODEL` (the image is shared). Deploy as
 `openai/gpt-live-1@<variant>` (own Deployment, Service, Ingress and Bluejay agent per
 industry; the slug is `openai-gpt-live-1-<variant>-<industry>`).
 
@@ -24,6 +24,7 @@ industry; the slug is `openai-gpt-live-1-<variant>-<industry>`).
 |---|---|---|
 | `sol-low` | `gpt-5.6-sol` | `low` |
 | `astra-medium` | `gpt-6-astra` | `medium` |
+| `v1-2-astra63-medium` | `gpt-6.3-astra` | `medium` (live model `gpt-live-1.2`) |
 
 Unset effort omits the `reasoning` field. Smoke-verified 2026-09-25 on healthcare, legal
 and customer-support for both variants (tools captured, traces linked, handoffs continue
