@@ -1,0 +1,73 @@
+industries/customer-support/tasks/R-M2/task.json
+  s_5a3bb86eda8878::t_3159c748e88a4b 733-743
+industries/customer-support/tasks/T1-M1/task.json
+  s_5a3bb86eda8878::t_a92c366f022926 74-79
+industries/customer-support/tasks/T2-E2/task.json
+  s_5a3bb86eda8878::t_67f1623499e79e 14
+industries/customer-support/tasks/T2-H2/task.json
+  s_5a3bb86eda8878::t_cf7e87b546cca2 70-75
+industries/customer-support/tasks/T2-H4/task.json
+  s_5a3bb86eda8878::t_4255ee18b7e452 80-85
+industries/customer-support/tasks/T3-H1/task.json
+  s_5a3bb86eda8878::t_9a307c5c3b7615 65-70
+industries/customer-support/tasks/T3-H2/task.json
+  s_5a3bb86eda8878::t_91ca7fb6767736 755-765
+industries/customer-support/tasks/T3-H3/task.json
+  s_5a3bb86eda8878::t_7ad8af2b734fef 65-70
+industries/customer-support/tasks/T3-H4/task.json
+  s_5a3bb86eda8878::t_e290a55b232203 68-73
+industries/customer-support/tasks/T3-M1/task.json
+  s_5a3bb86eda8878::t_b01118a8cdd5ec 62-72
+industries/customer-support/tasks/T3-M2/task.json
+  s_5a3bb86eda8878::t_36c315fdea5045 65-69
+industries/customer-support/tasks/T3-M3/task.json
+  s_5a3bb86eda8878::t_adc82d94fb7365 62-72
+industries/customer-support/tasks/T5-H3/task.json
+  s_5a3bb86eda8878::t_f6d0c7d4d579ca 89-90
+industries/healthcare/tasks/C1-H1/task.json
+  s_5a3bb86eda8878::t_f11fb972c64977 94-104
+industries/healthcare/tasks/C3-H4/task.json
+  s_5a3bb86eda8878::t_806d64389cdac5 430-480
+industries/healthcare/tasks/C5-H2/task.json
+  s_5a3bb86eda8878::t_08d0c36b6d6324 84-89
+industries/healthcare/tasks/R-H2/task.json
+  s_5a3bb86eda8878::t_ca37c89aafd99b 76-81
+industries/legal/tasks/C4-H3/task.json
+  s_5a3bb86eda8878::t_75efdbbedbc1ca 239
+scripts/eval_costs.py
+  s_5a3bb86eda8878::t_aecafb065b5096 63
+scripts/runbook.py
+  s_5a3bb86eda8878::t_c877ed96e3deb9 73
+tests/test_tasks_to_digital_humans.py
+  s_5a3bb86eda8878::t_301061b496d2fb 460,629-630
+tests/test_verify_task_run.py
+  s_5a3bb86eda8878::t_c15fd4968b695f 945-960
+verifiers/verify_task_run.py
+  s_5a3bb86eda8878::t_e188a8c29ee9b3 354-356,368-372,399-400,513-516,816-817,877-879
+voice-agent-harnesses/openai/gpt-live-1/README.md
+  s_5a3bb86eda8878::t_58574eddcd3822 19,27
+voice-agent-harnesses/openai/gpt-live-1/live.py
+  s_5a3bb86eda8878::t_83e871a7fce619 47,70-75,187-188,264,284,289-301
+voice-agent-harnesses/openai/gpt-live-1/test_gpt_live.py
+  s_5a3bb86eda8878::t_4357e28a6ed79c 225-239
+voice-agent-harnesses/openai/gpt-live-1/variants.json
+  s_5a3bb86eda8878::t_0a804f95a73ce1 9-13
+voice-agent-harnesses/s2s-model-pricing.json
+  s_5a3bb86eda8878::t_bce39f65260a1f 22,76-83,117-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b5267dfbb42173bc1a76a0f04d39932b9c387b7",
+  "prompts": {},
+  "sessions": {
+    "s_5a3bb86eda8878": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ce507ae-3479-4132-a3b9-e92af73d3cc0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
