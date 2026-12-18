@@ -118,6 +118,19 @@ def test_gpt_live_without_delegation_bills_only_the_voice_seconds() -> None:
     assert abs(float(out["llm_cost_usd"]) - 90 / 60 * 0.05) < 1e-9
 
 
+def test_muse_prices_voice_minutes_plus_backend_tokens() -> None:
+    spans = [
+        _span("voice.call", "v1", **{"mivas.live.usage_seconds": 90.0}),
+        _span("chat muse-ember-1.1", "c1", **{
+            "gen_ai.request.model": "muse-ember-1.1", "gen_ai.usage.input_tokens": 10000,
+            "gen_ai.usage.cached_tokens": 6000, "gen_ai.usage.output_tokens": 1000}),
+    ]
+    out = ec.cost_conversation({"result_id": "1", "duration_s": "80"}, "meta/muse-realtime-voice@ember-max",
+                               ec.load_pricing(), spans=spans)
+    expected = 90 / 60 * 0.02 + (4000 * 0.07 + 6000 * 0.002 + 1000 * 0.35) / 1e6
+    assert abs(float(out["llm_cost_usd"]) - expected) < 1e-6
+
+
 def test_cascaded_prices_root_tokens_plus_stt_and_tts_legs() -> None:
     spans = [_span("voice.call", "v1", **{
         "gen_ai.usage.input_tokens": 30000, "gen_ai.usage.input_tokens_text": 30000, "gen_ai.usage.cached_tokens": 20000,

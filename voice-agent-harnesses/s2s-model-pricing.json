@@ -21,6 +21,15 @@
     "gpt-6-astra":                   { "inputText": 10.0, "inputAudio": null, "cachedText": 1.0,  "cachedAudio": null, "outputText": 50.0, "outputAudio": null },
     "gpt-6.3-astra":                 { "inputText": 8.0,  "inputAudio": null, "cachedText": 0.4,  "cachedAudio": null, "outputText": 40.0, "outputAudio": null },
 
+    "_note_muse-ember-1.1": "Backend model behind meta/muse-realtime-voice@ember-max, text only. https://dev.meta.ai/docs/pricing-rate-limits, checked 2026-12-17. The voice session is billed on top per minute (per_minute_pricing muse-realtime-voice-1.0).",
+    "muse-ember-1.1": {
+      "inputText": 0.07,
+      "inputAudio": null,
+      "cachedText": 0.002,
+      "cachedAudio": null,
+      "outputText": 0.35,
+      "outputAudio": null
+    },
     "gemini-2.5-flash-native-audio": { "inputText": 0.5,  "inputAudio": 3.0,  "cachedText": null, "cachedAudio": null, "outputText": 2.0, "outputAudio": 12.0 },
     "gemini-3.1-flash-live-preview": { "inputText": 0.75, "inputAudio": 3.0,  "cachedText": null, "cachedAudio": null, "outputText": 4.5, "outputAudio": 12.0 },
     "_note_gemini-3.8-live": "Live API pricing page 2026-09-26: same rates as 3.1 flash live; output price includes thinking tokens, so the extended-thinking variant bills its reasoning as output.",
@@ -85,6 +94,8 @@
     "hydra-v1.1":                    0.20,
     "_note_realtime-1-mini": "Fish Realtime-1 Mini bills $1.20 per session hour (= $0.02/min), from session.created until close (https://docs.fish.audio/api-reference/endpoint/websocket/realtime). Usage reports token counts only, so cost is minutes x rate.",
     "realtime-1-mini":               0.02,
+    "_note_muse-realtime-voice-1.0": "Muse Realtime Voice bills connected session time per second, $0.02/min, from the handshake until the socket closes (https://dev.meta.ai/docs/pricing-rate-limits, checked 2026-12-17). The API reports no usage, so the harness stamps its own connected seconds on voice.call as mivas.live.usage_seconds. The backend model is billed separately from the chat spans.",
+    "muse-realtime-voice-1.0": 0.02,
     "grok-voice-latest":             0.08,
     "grok-voice-think-fast-2.0":     0.08,
     "grok-voice-3.0":                0.08,

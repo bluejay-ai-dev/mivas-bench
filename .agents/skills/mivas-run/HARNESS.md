@@ -19,6 +19,7 @@ vendor API or can be pointed at an endpoint you host — see [INFERENCE.md](INFE
 | `aws/nova-sonic-2` | Amazon Nova 2 Sonic | vendor (Bedrock) | `AWS_ACCESS_KEY_ID`/`SECRET` (+`AWS_SESSION_TOKEN`), `NOVA_SONIC_REGION` | 8774 |
 | `grok/voice` | xAI Grok voice | vendor | `GROK_API_KEY` (or `XAI_API_KEY`) | 8768 |
 | `qwen/audio-realtime` | Qwen Audio Realtime | vendor | `DASHSCOPE_API_KEY`, `QWEN_WORKSPACE_ID`, `QWEN_REGION` | 8769 |
+| `meta/muse-realtime-voice@ember-max` | Muse Realtime Voice with a Muse Ember 1.1 backend at max effort (`variants.json`) | vendor | `META_API_KEY` | 8775 |
 | `phonic/sts@phonic-1-high` | Phonic 1, intelligence `high`; each blueprint stage is a Phonic agent with native transfers | vendor | `PHONIC_API_KEY` | 8778 |
 | `rime/prism` | Rime Prism (speech-to-speech) | vendor | `RIME_API_KEY` | 8770 |
 | `smallest/hydra@v1.1` | Smallest AI Hydra (`hydra-v1.1`) | vendor | `SMALLEST_API_KEY` | 8779 |

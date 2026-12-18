@@ -58,6 +58,7 @@ HARNESS_MODELS = {
     "openai-gpt-live-1@sol-low": "gpt-5.6-sol",
     "openai-gpt-live-1@astra-medium": "gpt-6-astra",
     "openai-gpt-live-1@v1-2-astra63-medium": "gpt-6.3-astra",
+    "meta-muse-realtime-voice@ember-max": "muse-ember-1.1",
     "gemini-3.8-live": "gemini-3.8-live",
     "gemini-3.8-live@extended": "gemini-3.8-live-extended-thinking",
     "gemini-3.8-live@4-live": "gemini-4-live",
@@ -69,6 +70,12 @@ HARNESS_MODELS = {
     "smallest-hydra@v1.1": "hydra-v1.1",
     # Fish bills $1.20 per session hour, metered on duration (usage carries tokens only)
     "openai-realtime-fish-1-mini": "realtime-1-mini",
+}
+
+# Voice session billed per minute on top of a delegated text backend: slug prefix → per-minute row.
+DELEGATING_VOICE = {
+    "openai-gpt-live-1": "gpt-live-1",
+    "meta-muse-realtime-voice": "muse-realtime-voice-1.0",
 }
 
 MODEL_ALIASES = {
@@ -1139,7 +1146,7 @@ def generations_from_spans(spans: list[dict], default_model: str, pricing: dict 
 
 
 def live_voice_seconds(row: dict, spans: list[dict]) -> float:
-    """gpt-live-1 bills the API-reported session seconds; the harness stamps them on voice.call."""
+    """Delegating voice models bill connected session seconds; the harness stamps them on voice.call."""
     root = root_span(spans, "voice.call")
     reported = as_float(span_attrs(root).get("mivas.live.usage_seconds")) if root else None
     if reported is not None and reported > 0:
@@ -1167,6 +1174,7 @@ def cost_conversation(
     slug = harness_slug(harness)
     pricing = pricing or load_pricing()
     default_model = HARNESS_MODELS.get(slug) or slug
+    voice_row = next((row_ for prefix, row_ in DELEGATING_VOICE.items() if slug.startswith(prefix)), None)
     token_rates, per_min = rates_for(pricing, default_model)
     audio_rates = audio_rates_for(pricing, default_model)
     duration = as_float(row.get("duration_s")) or 0.0
@@ -1200,7 +1208,7 @@ def cost_conversation(
         if generations:
             backfilled = sum(1 for gen in generations if gen.get("_backfilled"))
             sources.append("tokens+backfill" if backfilled else "tokens")
-        elif slug.startswith("openai-gpt-live-1") and root_span(spans, "voice.call") is not None:
+        elif voice_row and root_span(spans, "voice.call") is not None:
             # the trace is complete and has no `chat` span: the voice model never delegated
             # to the backend, so there are no backend tokens to price (voice.call reports 0)
             pass
@@ -1236,8 +1244,8 @@ def cost_conversation(
             sources.append("stt_tts")
             allocate_by_duration(turns, extra)
 
-    if slug.startswith("openai-gpt-live-1"):
-        live_rate = (pricing.get("per_minute_pricing") or {}).get("gpt-live-1")
+    if voice_row:
+        live_rate = (pricing.get("per_minute_pricing") or {}).get(voice_row)
         seconds = live_voice_seconds(row, spans)
         if live_rate is not None and seconds:
             voice = seconds / 60.0 * float(live_rate)
