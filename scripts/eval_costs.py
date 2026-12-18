@@ -57,6 +57,7 @@ HARNESS_MODELS = {
     "livekit-cascaded": "gpt-4.1",
     "openai-gpt-live-1@sol-low": "gpt-5.6-sol",
     "openai-gpt-live-1@astra-medium": "gpt-6-astra",
+    "openai-gpt-live-1@v1-2-astra63-medium": "gpt-6.3-astra",
     "gemini-3.8-live": "gemini-3.8-live",
     "gemini-3.8-live@extended": "gemini-3.8-live-extended-thinking",
     "gemini-3.8-live@4-live": "gemini-4-live",

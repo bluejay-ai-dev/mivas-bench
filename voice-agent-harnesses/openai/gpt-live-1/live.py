@@ -44,7 +44,7 @@ from pack import Pack, Stage, today_line
 
 log = logging.getLogger("mivas.gpt-live")
 
-MODEL = "gpt-live-1"
+MODEL = os.environ.get("GPT_LIVE_MODEL", "gpt-live-1")
 LIVE_URL = os.environ.get("GPT_LIVE_URL", "wss://api.openai.com/v1/live/sessions")
 BACKEND_MODEL = os.environ.get("GPT_LIVE_BACKEND_MODEL", "gpt-5.6-terra")
 # Optional variant knob: delegation reasoning effort ("low"/"medium"/...). Unset → field omitted.
@@ -67,6 +67,12 @@ CLOSED_TIMEOUT_S = float(os.environ.get("GPT_LIVE_CLOSED_TIMEOUT_S", "6"))
 # moment it connects; 100 ms silence frames are fed until the caller leg's first frame,
 # for at most this long.
 PRIME_SILENCE_S = float(os.environ.get("GPT_LIVE_PRIME_SILENCE_S", "5"))
+# The Live API drops input audio sent faster than 1.2x real time or in bursts over 5 s
+# (input_audio_rate_limit_exceeded). Bluejay's caller leg sometimes delivers in catch-up
+# bursts, so input is paced by a token bucket kept under both limits. A phone line never
+# bursts; the delay only applies while a burst drains.
+INPUT_RATE = float(os.environ.get("GPT_LIVE_INPUT_RATE", "1.1"))
+INPUT_BURST_S = float(os.environ.get("GPT_LIVE_INPUT_BURST_S", "3"))
 # Appends are capped at 500 tokens; ~3 chars/token keeps a safe margin.
 APPEND_MAX_CHARS = 1400
 AUDIBLE_PEAK = 300  # int16 peak below this is silence for hang-up timing only
@@ -178,6 +184,8 @@ class LiveSession:
         self._last_audible_mono = 0.0
         self._opened_mono = 0.0
         self._first_input_mono = 0.0
+        self._input_tokens = INPUT_BURST_S
+        self._input_tokens_t = time.monotonic()
         self._first_audible_mono = 0.0
         self._ending: asyncio.Event = asyncio.Event()
         # Set when the backend finishes a turn with no function calls after end_call:
@@ -253,6 +261,7 @@ class LiveSession:
         sent = 0
         while not self._first_input_mono and not self._closed.is_set() and time.monotonic() - t0 < PRIME_SILENCE_S:
             try:
+                await self._pace(0.1)
                 await self._send({"type": "session.input_audio.append", "audio": frame})
             except ConnectionClosed:
                 return
@@ -272,9 +281,23 @@ class LiveSession:
             return
         if not self._first_input_mono:
             self._first_input_mono = time.monotonic()
+        await self._pace(len(pcm) / 2 / self.sample_rate)
         await self._send(
             {"type": "session.input_audio.append", "audio": base64.b64encode(pcm).decode("ascii")}
         )
+
+    def _take_input(self, seconds: float) -> float:
+        """Spend ``seconds`` of audio from the bucket; return how long to wait before sending."""
+        now = time.monotonic()
+        self._input_tokens = min(INPUT_BURST_S, self._input_tokens + (now - self._input_tokens_t) * INPUT_RATE)
+        self._input_tokens_t = now
+        self._input_tokens -= seconds
+        return max(0.0, -self._input_tokens / INPUT_RATE)
+
+    async def _pace(self, seconds: float) -> None:
+        wait = self._take_input(seconds)
+        if wait > 0:
+            await asyncio.sleep(wait)
 
     async def wait_closed(self) -> None:
         await self._closed.wait()
