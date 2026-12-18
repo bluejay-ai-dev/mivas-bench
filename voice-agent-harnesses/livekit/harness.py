@@ -267,6 +267,8 @@ def _blueprint_tools(
                 f"Hand off to the {t.get('handoff_to')} agent." if t.get("handoff") else name,
             ),
             "parameters": _param_schema(spec),
+            # OpenAI's Responses API defaults to strict, which marks optional fields required.
+            "strict": False,
         }
 
         if t.get("handoff"):
@@ -347,6 +349,14 @@ class BlueprintAgent(Agent):
     async def on_enter(self) -> None:
         if not self._entered_by_handoff:
             return  # the call-opening greeting is run_call's job
+        # A new Agent starts with an empty context. Carry the whole call over, including what
+        # earlier agents' tools returned (ids, balances), so the caller is not asked twice.
+        await self.update_chat_ctx(
+            self.session.history.copy(
+                exclude_instructions=True, exclude_handoff=True, exclude_config_update=True
+            ),
+            exclude_invalid_function_calls=False,
+        )
         if self._opener:
             self.session.say(self._opener)
         else:
@@ -490,6 +500,14 @@ def wire_usage(session: AgentSession) -> None:
     def _metrics(ev: Any) -> None:
         report.record_usage(getattr(ev, "metrics", ev))
 
+    @session.on("conversation_item_added")
+    def _turn(ev: Any) -> None:
+        # per-turn latency split (end of turn / LLM / TTS), for tuning a cascade from pod logs
+        m = getattr(getattr(ev, "item", None), "metrics", None) or {}
+        split = {k: round(v, 2) for k, v in m.items() if isinstance(v, float) and v < 1e6}
+        if split:
+            logger.info("turn %s %s", ev.item.role, split)
+
 
 async def run_call(
     ctx: JobContext,
@@ -542,12 +560,21 @@ async def run_call(
         session = build_session(bp)
         wire_speech_spans(session)
         wire_usage(session)
-        await session.start(room=ctx.room, agent=build_agent(bp, hangup))
+        # record=False: LiveKit Cloud's session upload is unused here, and once its quota is
+        # spent every call logs 429s and stalls at shutdown.
+        await session.start(room=ctx.room, agent=build_agent(bp, hangup), record=False)
 
         await asyncio.sleep(GREETING_DELAY_S)
 
         greeting = pack_greeting(bp)
-        if greet == "say":
+        if greet == "pack":
+            # Scripted opener only when the pack has one; otherwise the start agent
+            # greets from its own prompt, as the CHIRP harnesses do.
+            if bp["greeting"]:
+                await session.say(bp["greeting"])
+            else:
+                session.generate_reply()
+        elif greet == "say":
             # realtime models with mutable_chat_context=False reject generate_reply;
             # a TTS on the session lets say() deliver the scripted opener instead.
             await session.say(greeting)

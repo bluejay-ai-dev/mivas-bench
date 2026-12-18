@@ -55,6 +55,7 @@ HARNESS_MODELS = {
     "qwen-audio-realtime": "qwen-audio-3.0-realtime-plus",
     "rime-prism": "prism",
     "livekit-cascaded": "gpt-4.1",
+    "livekit-closed-cascaded": "gpt-6-sol",
     "openai-gpt-live-1@sol-low": "gpt-5.6-sol",
     "openai-gpt-live-1@astra-medium": "gpt-6-astra",
     "openai-gpt-live-1@v1-2-astra63-medium": "gpt-6.3-astra",
@@ -70,6 +71,8 @@ HARNESS_MODELS = {
     "smallest-hydra@v1.1": "hydra-v1.1",
     # Fish bills $1.20 per session hour, metered on duration (usage carries tokens only)
     "openai-realtime-fish-1-mini": "realtime-1-mini",
+    # LLM leg only: Nemotron Transcribe and Magpie run self-hosted with no list price
+    "openai-realtime-open-cascaded": "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
 }
 
 # Voice session billed per minute on top of a delegated text backend: slug prefix → per-minute row.
@@ -209,8 +212,9 @@ def text_input_rate_for(pricing: dict, model: str) -> float | None:
     return None if value is None else float(value)
 
 
-def component_rates(pricing: dict) -> tuple[float | None, float | None]:
+def component_rates(pricing: dict, llm: str) -> tuple[float | None, float | None]:
     components = pricing.get("component_pricing") or {}
+    components = (components.get("by_llm") or {}).get(llm) or components
     stt = (components.get("stt") or {}).get("usd_per_minute")
     tts = (components.get("tts") or {}).get("usd_per_1k_characters")
     return (None if stt is None else float(stt), None if tts is None else float(tts))
@@ -781,7 +785,7 @@ def root_span(spans: list[dict], name: str) -> dict | None:
 
 
 def cascaded_llm_generation(spans: list[dict], default_model: str, pricing: dict) -> dict | None:
-    """the gpt-4.1 leg of the cascaded pair, aggregated by the harness onto voice.call."""
+    """the LLM leg of a cascaded pair, aggregated by the harness onto voice.call."""
     root = root_span(spans, "voice.call")
     if root is None or not usage_present(span_attrs(root)):
         return None
@@ -805,10 +809,12 @@ def cascaded_llm_generation(spans: list[dict], default_model: str, pricing: dict
     return gen
 
 
-def cascaded_component_costs(row: dict, spans: list[dict], turns: list[dict], pricing: dict) -> dict[str, float]:
-    """Deepgram Flux minutes and ElevenLabs characters, from the voice.call attrs, else the
+def cascaded_component_costs(
+    row: dict, spans: list[dict], turns: list[dict], pricing: dict, llm: str
+) -> dict[str, float]:
+    """STT minutes and TTS characters, from the voice.call attrs, else the
     exporter's columns, else the call duration and the agent transcript."""
-    stt_rate, tts_rate = component_rates(pricing)
+    stt_rate, tts_rate = component_rates(pricing, llm)
     root = root_span(spans, "voice.call")
     attrs = span_attrs(root) if root else {}
     stt_seconds = as_float(attrs.get("mivas.stt.audio_duration_s"))
@@ -1235,8 +1241,8 @@ def cost_conversation(
                 lanes[key.rsplit(".", 1)[-1]] = sum(as_int(gen.get(key)) for gen in generations)
             detail["tokens"] = lanes
 
-    if slug == "livekit-cascaded" and token_rates:
-        legs = cascaded_component_costs(row, spans, turns, pricing)
+    if slug in ("livekit-cascaded", "livekit-closed-cascaded") and token_rates:
+        legs = cascaded_component_costs(row, spans, turns, pricing, default_model)
         if legs:
             extra = sum(legs.values())
             total += extra

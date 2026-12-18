@@ -56,6 +56,29 @@ def _tool_names(agent) -> set[str]:
     return set(lk_llm.ToolContext(agent.tools).function_tools)
 
 
+def test_optional_fields_stay_optional() -> None:
+    bp = load_blueprint("healthcare")
+    for name in bp["agents"]:
+        tools = BlueprintAgent(bp, name, asyncio.Event()).tools
+        for tool in lk_llm.ToolContext(tools).parse_function_tools("openai.responses"):
+            assert tool["strict"] is False, tool["name"]
+
+
+def test_handoff_keeps_the_call_history() -> None:
+    ctx = lk_llm.ChatContext.empty()
+    ctx.add_message(role="user", content="Does Park Avenue take Aetna?")
+    ctx.insert(lk_llm.FunctionCall(call_id="c1", name="identify_patient", arguments="{}"))
+    ctx.insert(lk_llm.FunctionCallOutput(call_id="c1", name="identify_patient", output='{"id": 7}', is_error=False))
+
+    class Entered(BlueprintAgent):
+        session = SimpleNamespace(history=ctx, generate_reply=lambda: None)
+
+    bp = load_blueprint("healthcare")
+    agent = Entered(bp, "coverage", asyncio.Event(), entered_by_handoff=True)
+    asyncio.run(agent.on_enter())
+    assert [i.type for i in agent.chat_ctx.items] == ["message", "function_call", "function_call_output"]
+
+
 def test_real_handoff() -> None:
     """The handoff must yield a *different* agent with the scheduler's own prompt and
     tools — the receptionist must not be able to book, and vice versa."""
@@ -210,6 +233,8 @@ def test_usage_stamped_on_root() -> None:
 if __name__ == "__main__":
     test_sim_result_id()
     test_blueprint()
+    test_optional_fields_stay_optional()
+    test_handoff_keeps_the_call_history()
     test_real_handoff()
     test_generic_industries()
     test_pack_greeting_and_agent_name()

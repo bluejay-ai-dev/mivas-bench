@@ -7,6 +7,7 @@ OpenAI Realtime harnesses. Each subfolder is one model runtime.
 | `realtime-2.1/` | [`gpt-realtime-2.1`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1) |
 | `realtime-2.1-mini/` | [`gpt-realtime-2.1-mini`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
 | `realtime-fish-1-mini/` | Fish Audio [`realtime-1-mini`](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (OpenAI Realtime protocol at `wss://api.fish.audio/v1/realtime`; needs `FISH_API_KEY`) |
+| `realtime-open-cascaded/` | Open-weights cascade (Nemotron 3.5 Transcribe → Nemotron 3.5 Super VL → Magpie Multilingual) behind one OpenAI Realtime-compatible Baseten endpoint; needs `BASETEN_OPEN_CASCADED_API_KEY` |
 | `gpt-live-1/` | [`gpt-live-1`](https://developers.openai.com/api/docs/models/gpt-live-1); self-contained (not `harness.py`). Variants `@sol-low` (backend `gpt-5.6-sol`, low effort) and `@astra-medium` (backend `gpt-6-astra`, medium effort) from its `variants.json` |
 
 Shared builder: `harness.py`. Tracing/reporting: `report.py`.

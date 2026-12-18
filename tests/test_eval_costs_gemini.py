@@ -142,6 +142,16 @@ def test_cascaded_prices_root_tokens_plus_stt_and_tts_legs() -> None:
     assert abs(float(out["llm_cost_usd"]) - expected) < 1e-9
 
 
+def test_closed_cascaded_prices_its_own_stt_and_tts_legs() -> None:
+    spans = [_span("voice.call", "v1", **{
+        "gen_ai.usage.input_tokens": 30000, "gen_ai.usage.input_tokens_text": 30000, "gen_ai.usage.cached_tokens": 20000,
+        "gen_ai.usage.output_tokens": 200, "gen_ai.usage.output_tokens_text": 200,
+        "mivas.stt.audio_duration_s": 60, "mivas.tts.characters": 1000})]
+    out = ec.cost_conversation({"result_id": "1", "duration_s": "60"}, "livekit/closed-cascaded", PRICING, spans=spans)
+    expected = (10000 * 2.0 + 20000 * 0.2 + 200 * 10.0) / 1e6 + 0.0075 + 0.05
+    assert abs(float(out["llm_cost_usd"]) - expected) < 1e-9
+
+
 def test_reconstruction_uses_openai_published_audio_rates_when_no_usage_exists() -> None:
     turns = [
         {"role": "agent", "text": "Hello there", "t": 0.0, "tEnd": 2.0},

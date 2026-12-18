@@ -43,10 +43,12 @@ def _redact_cmd(cmd: list[str]) -> str:
         "BLAND_API_KEY",
         "CARTESIA_API_KEY",
         "META_API_KEY",
+        "BASETEN_OPEN_CASCADED_API_KEY",
         "ELEVENLABS_API_KEY",
         "PHONIC_API_KEY",
         "SMALLEST_API_KEY",
         "ASSEMBLYAI_API_KEY",
+        "CARTESIA_API_KEY",
         "DEEPGRAM_API_KEY",
         "RIME_API_KEY",
         "GOOGLE_API_KEY",
@@ -392,7 +394,7 @@ def _render(
 def livekit_secret_name(harness: str, industry: str) -> str:
     """SIP LiveKit workers register with the dedicated LiveKit Cloud project."""
     family, runtime = split_harness(harness)
-    if family == "gemini" or (family == "livekit" and runtime == "cascaded"):
+    if family in LIVEKIT_WORKER_FAMILIES:
         return os.environ.get("LIVEKIT_SIP_SECRET_NAME", "mivas-livekit-sip").strip() or "mivas-livekit-sip"
     return "mivas-secrets"
 
@@ -404,8 +406,7 @@ def pair_resources(harness: str) -> tuple[str, str, str]:
     default 250m/384Mi box never reached TTS (runs 230627 / 230659).
     """
     family, runtime = split_harness(harness)
-    if family == "gemini" \
-            or (family in LIVEKIT_WORKER_FAMILIES and runtime == "cascaded"):
+    if family == "gemini" or family in LIVEKIT_WORKER_FAMILIES:
         return "1000m", "1Gi", "3Gi"
     return "250m", "384Mi", "1536Mi"
 
@@ -450,10 +451,12 @@ _SECRET_ENV_KEYS = (
     "BLAND_API_KEY",
     "CARTESIA_API_KEY",
     "META_API_KEY",
+    "BASETEN_OPEN_CASCADED_API_KEY",
     "ELEVENLABS_API_KEY",
     "PHONIC_API_KEY",
     "SMALLEST_API_KEY",
     "ASSEMBLYAI_API_KEY",
+    "CARTESIA_API_KEY",
     "DEEPGRAM_API_KEY",
     "GOOGLE_API_KEY",
     "GROK_API_KEY",

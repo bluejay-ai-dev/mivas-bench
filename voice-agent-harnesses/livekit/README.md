@@ -9,6 +9,7 @@ patching, no tool webhook.
 | runtime | stack | LiveKit `agent_name` |
 | --- | --- | --- |
 | `cascaded/` | Deepgram Flux `flux-general-en` STT + OpenAI `gpt-4.1` + ElevenLabs `eleven_flash_v2_5` | `mivas-livekit-cascaded` |
+| `closed-cascaded/` | AssemblyAI `assemblyai-stt-3-7-realtime-agent` STT + OpenAI `gpt-6-sol` (low effort) + Cartesia `sonic-3.6` | `mivas-livekit-closed-cascaded` |
 
 `cascaded` is STT/LLM/TTS-matched to the Vapi and Cartesia cascaded harnesses, so
 the framework is the only variable.

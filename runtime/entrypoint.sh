@@ -31,6 +31,7 @@ case "${HARNESS_RUNTIME}" in
   realtime-2.1) : "${OPENAI_REALTIME_MODEL:=gpt-realtime-2.1}" ;;
   realtime-2.1-mini) : "${OPENAI_REALTIME_MODEL:=gpt-realtime-2.1-mini}" ;;
   gpt-live-1) : "${OPENAI_REALTIME_MODEL:=gpt-live-1}" ;;
+  realtime-open-cascaded) : "${OPENAI_REALTIME_MODEL:=nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4}" ;;
   realtime-fish-1-mini) : "${OPENAI_REALTIME_MODEL:=realtime-1-mini}" ;;
 esac
 export OPENAI_REALTIME_MODEL="${OPENAI_REALTIME_MODEL:-}"

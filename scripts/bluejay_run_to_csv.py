@@ -911,6 +911,7 @@ def _token_cost(rates: dict[str, Any], usage: dict[str, int]) -> tuple[float, bo
 def _component_costs(pricing: dict[str, Any], usage: dict[str, Any]) -> dict[str, float]:
     """STT/TTS legs of a cascaded pair, from the minutes/characters on the root."""
     components = pricing.get("component_pricing") or {}
+    components = (components.get("by_llm") or {}).get(usage.get("norm")) or components
     out: dict[str, float] = {}
     seconds = usage.get("stt_audio_duration_s")
     stt_rate = (components.get("stt") or {}).get("usd_per_minute")

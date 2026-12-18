@@ -12,8 +12,8 @@ if str(ROOT) not in sys.path:
 
 def test_dockerfiles_install_deps_before_source() -> None:
     files = sorted((ROOT / "voice-agent-harnesses").glob("*/*/Dockerfile"))
-    # one per shipped runtime: aws(1) gemini(3) grok(1) livekit(1) meta(1) openai(4) phonic(1) qwen(1) rime(1) smallest(1)
-    assert len(files) == 15
+    # one per shipped runtime: aws(1) gemini(3) grok(1) livekit(2) meta(1) openai(5) phonic(1) qwen(1) rime(1) smallest(1)
+    assert len(files) == 17
     for path in files:
         text = path.read_text()
         assert text.startswith("# syntax=docker/dockerfile:1"), path
