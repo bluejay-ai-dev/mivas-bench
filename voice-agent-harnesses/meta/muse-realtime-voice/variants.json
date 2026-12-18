@@ -1,0 +1,6 @@
+{
+  "ember-max": {
+    "MUSE_BACKEND_MODEL": "muse-ember-1.1",
+    "MUSE_REASONING_EFFORT": "max"
+  }
+}

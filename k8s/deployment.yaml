@@ -91,6 +91,12 @@ __VARIANT_ENV__            - name: MIVAS_MODE
                   name: mivas-secrets
                   key: FISH_API_KEY
                   optional: true
+            - name: META_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mivas-secrets
+                  key: META_API_KEY
+                  optional: true
             - name: VAPI_API_KEY
               valueFrom:
                 secretKeyRef:
