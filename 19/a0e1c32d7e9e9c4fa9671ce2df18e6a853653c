@@ -1,0 +1,19 @@
+verifiers/verify_task_run.py
+  s_6a3091a9eafa0e::t_580b120f045703 354-356,368-372,399-400,816-817
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19a0e1c32d7e9e9c4fa9671ce2df18e6a853653c",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}

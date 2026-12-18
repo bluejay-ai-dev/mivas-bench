@@ -1,0 +1,23 @@
+industries/customer-support/tasks/T5-H3/task.json
+  s_6a3091a9eafa0e::t_5e76dafe985223 89-90
+industries/legal/tasks/C4-H3/task.json
+  s_6a3091a9eafa0e::t_23356bef641732 239
+verifiers/verify_task_run.py
+  s_6a3091a9eafa0e::t_fe9a8e51e47347 504-507,866-868
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8703ef73356964d276f0bf5aa7acd89d923c8960",
+  "prompts": {},
+  "sessions": {
+    "s_6a3091a9eafa0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03da3353-3771-4a7d-bc18-8522b24891e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
