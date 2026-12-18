@@ -1,0 +1,21 @@
+voice-agent-harnesses/livekit/harness.py
+  s_5a3bb86eda8878::t_032b5d26d03af0 352-359
+voice-agent-harnesses/livekit/test_harness.py
+  s_5a3bb86eda8878::t_b9d71424818531 67-81,237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1320286bd1f51934e90a1af3e17161b69db95c1e",
+  "prompts": {},
+  "sessions": {
+    "s_5a3bb86eda8878": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ce507ae-3479-4132-a3b9-e92af73d3cc0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
