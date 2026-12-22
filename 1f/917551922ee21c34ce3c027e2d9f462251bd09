@@ -1,0 +1,25 @@
+voice-agent-harnesses/openai/adapters/chirp.py
+  s_5a3bb86eda8878::t_ed96cc9191aca0 192
+voice-agent-harnesses/openai/harness.py
+  s_5a3bb86eda8878::t_b407801baf3a67 32-37,269-278,290-312
+voice-agent-harnesses/openai/realtime-open-cascaded/README.md
+  s_5a3bb86eda8878::t_4a4cd25510bd03 19-20
+voice-agent-harnesses/openai/test_backend_delegation.py
+  s_5a3bb86eda8878::t_83497d2592eb6f 68-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f917551922ee21c34ce3c027e2d9f462251bd09",
+  "prompts": {},
+  "sessions": {
+    "s_5a3bb86eda8878": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ce507ae-3479-4132-a3b9-e92af73d3cc0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
