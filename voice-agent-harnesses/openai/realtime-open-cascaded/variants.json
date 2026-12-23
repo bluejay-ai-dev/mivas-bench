@@ -1,0 +1,7 @@
+{
+  "glm": {
+    "REALTIME_BACKEND_MODEL": "zai-org/GLM-5.3-Fast",
+    "REALTIME_BACKEND_EFFORT": "medium",
+    "REALTIME_BACKEND_MAX_TOKENS": "4096"
+  }
+}

@@ -26,7 +26,7 @@ from websockets.asyncio.server import serve
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "runtime"))  # repo runtime/ when not in-pod
 from chirp_health import process_request as _health  # noqa: E402
-from harness import build_from_blueprint, industry_path, log_ws_accept, set_call_id  # noqa: E402
+from harness import backend_model, build_from_blueprint, industry_path, log_ws_accept, set_call_id  # noqa: E402
 from report import traced_run  # noqa: E402
 
 W, R_IN, R_OUT = 2, 16_000, 24_000
@@ -186,7 +186,11 @@ async def _bridge(ws, model: str, industry: str) -> None:
                                 _event("speech.completed", {"utterance_id": utt})
                             )
                             utt = None
-                        elif event.type == "error" and _is_unknown_tool(event.error):
+                        elif (
+                            event.type == "error"
+                            and _is_unknown_tool(event.error)
+                            and not backend_model()  # the delegating model asks when needed
+                        ):
                             # The SDK returns "Tool X not found" to the model without
                             # asking for a response, which leaves the line silent.
                             await session.model.send_event(NUDGE_GREETING)
