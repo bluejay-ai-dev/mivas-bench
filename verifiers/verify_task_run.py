@@ -332,7 +332,8 @@ def _words_number(text: str) -> int | None:
 
 def _words_amount(text: str) -> float | None:
     """'three hundred ninety nine dollars and ninety nine cents' or '399 dollars and 99 cents' -> 399.99."""
-    text = re.sub(r"[^a-z0-9.\s-]", " ", re.sub(r"(?<=\d),(?=\d)", "", text.casefold()))
+    text = re.sub(r"(?<=\d),(?=\d)", "", text.casefold())
+    text = re.sub(r"[^a-z0-9.\s-]|\.(?!\d)|(?<!\d)\.", " ", text)
     m = re.fullmatch(r"\s*(.*?)\s*dollars?(?:\s+and)?(?:\s+(.*?)\s*cents?)?\s*", text)
     if not m:
         return None

@@ -940,6 +940,9 @@ def test_amount_with_digit_dollars_and_cents_matches() -> None:
     assert vtr._canon_amount("399 dollars and 99 cents") == "399.99"
     assert vtr._canon_amount("three hundred ninety nine dollars and 99 cents") == "399.99"
     assert vtr._canon_amount("$1,299 dollars") == "1299.00"
+    assert vtr._canon_amount("399 dollars and 99 cents.") == "399.99"
+    assert vtr._canon_amount("three hundred ninety nine dollars and ninety nine cents.") == "399.99"
+    assert vtr._canon_amount("399.99 dollars.") == "399.99"
     assert vtr._values_equal("amount", "$399.99", "399 dollars and 99 cents")
     assert not vtr._values_equal("amount", "399.99", "399 dollars and 98 cents")
 
