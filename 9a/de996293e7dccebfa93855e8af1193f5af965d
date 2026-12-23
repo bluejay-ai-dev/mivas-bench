@@ -1,0 +1,33 @@
+scripts/eval_costs.py
+  s_5a3bb86eda8878::t_bf502f62305ccc 76-77
+voice-agent-harnesses/openai/adapters/chirp.py
+  s_5a3bb86eda8878::t_711331ee8d4db6 29,189-193
+voice-agent-harnesses/openai/harness.py
+  s_5a3bb86eda8878::t_85672e6dacdc7a 22,32-38,262-334,342
+voice-agent-harnesses/openai/realtime-open-cascaded/README.md
+  s_5a3bb86eda8878::t_1eb9b10dc88530 13-20
+voice-agent-harnesses/openai/realtime-open-cascaded/variants.json
+  s_5a3bb86eda8878::t_85ed4726513fb3 1-7
+voice-agent-harnesses/openai/report.py
+  s_5a3bb86eda8878::t_3d5a4f31e2d881 299,343,604-613
+voice-agent-harnesses/openai/test_backend_delegation.py
+  s_5a3bb86eda8878::t_d48e82db1de6c9 1-106
+voice-agent-harnesses/openai/test_llm_usage_span.py
+  s_5a3bb86eda8878::t_b81b36f60ec88d 34-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ade996293e7dccebfa93855e8af1193f5af965d",
+  "prompts": {},
+  "sessions": {
+    "s_5a3bb86eda8878": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ce507ae-3479-4132-a3b9-e92af73d3cc0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
