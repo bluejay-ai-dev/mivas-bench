@@ -296,6 +296,7 @@ class RealtimeEventTracer:
         # One generation span per Realtime response (response.created → response.done),
         # carrying tokens + TTFT, the way LangSmith/Langfuse report a model call.
         self._llm_span: Span | None = None
+        self._mcp_calls: list[str] = []
         self._resp_start_mono: float | None = None
         self._resp_ttft_ms: float | None = None
         self._usage_input = 0
@@ -339,6 +340,7 @@ class RealtimeEventTracer:
         """response.created → open a generation span; duration = model latency."""
         if self._llm_span is not None:
             self._finish_llm(None)  # never leak a span if done was missed
+        self._mcp_calls = []
         self._resp_start_mono = time.monotonic()
         self._resp_ttft_ms = None
         model = self._model or _deep_get(response, "model")
@@ -598,6 +600,16 @@ class RealtimeEventTracer:
         if dtype == "response.done":
             self._finish_llm(_get(data, "response"))
             return
+
+        # Vendor-side delegation (Baseten `x_delegation`) shows up only as mcp_call items;
+        # without them a backend that goes idle unsaid looks like a harness that dropped a turn.
+        if dtype == "response.output_item.done" and self._llm_span is not None:
+            item = _get(data, "item")
+            if _get(item, "type") == "mcp_call":
+                self._mcp_calls.append(
+                    f"{_get(item, 'server_label')}:{_get(item, 'name')} {_get(item, 'output') or ''}".strip()
+                )
+                self._llm_span.set_attribute("mivas.mcp_calls", _clip(self._mcp_calls))
 
     def _user_message(self, text: str) -> None:
         """Caller transcript → a point ``user_message`` span under the current turn."""

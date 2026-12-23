@@ -31,6 +31,21 @@ def _raw(payload: dict) -> SimpleNamespace:
     return SimpleNamespace(type="raw_model_event", data=payload)
 
 
+def test_vendor_side_delegation_is_on_the_span() -> None:
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    tracer = provider.get_tracer("mcp-test")
+    et = report.RealtimeEventTracer(tracer, tracer.start_span("realtime_session"))
+    for name in ("say", "idle"):
+        et.handle(_raw({"type": "response.created", "response": {"id": name}}))
+        item = {"type": "mcp_call", "server_label": "backend", "name": name, "output": "hi"}
+        et.handle(_raw({"type": "response.output_item.done", "item": item}))
+        et.handle(_raw({"type": "response.done", "response": {"id": name}}))
+    calls = [s.attributes["mivas.mcp_calls"] for s in exporter.get_finished_spans()]
+    assert len(calls) == 2 and "say" in calls[0] and "idle" in calls[1] and "say" not in calls[1]
+
+
 def test_repeated_tool_calls_keep_request_output_pairs() -> None:
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
@@ -195,5 +210,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    test_vendor_side_delegation_is_on_the_span()
     test_repeated_tool_calls_keep_request_output_pairs()
     main()

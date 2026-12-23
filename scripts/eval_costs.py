@@ -73,6 +73,8 @@ HARNESS_MODELS = {
     "openai-realtime-fish-1-mini": "realtime-1-mini",
     # LLM leg only: Nemotron Transcribe and Magpie run self-hosted with no list price
     "openai-realtime-open-cascaded": "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
+    # Frontend tokens only: the endpoint reports usage: null for GLM backend responses
+    "openai-realtime-open-cascaded@glm": "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
 }
 
 # Voice session billed per minute on top of a delegated text backend: slug prefix → per-minute row.

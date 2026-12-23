@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import dataclasses
 import json
 import os
 import sys
@@ -28,7 +29,13 @@ from typing import Any, Awaitable, Callable, Literal
 
 import httpx
 from agents import FunctionTool
-from agents.realtime import RealtimeAgent, RealtimeRunner, realtime_handoff
+from agents.realtime import (
+    RealtimeAgent,
+    RealtimeModelSendRawMessage,
+    RealtimeRunner,
+    realtime_handoff,
+)
+from agents.realtime.openai_realtime import OpenAIRealtimeWebSocketModel
 from pydantic import Field, create_model
 
 from report import register_handoff_tool_names
@@ -252,6 +259,79 @@ def build_agents(industry_dir: str | Path) -> tuple[RealtimeAgent, dict[str, Rea
     return agents[blueprint["agents"][0]["name"]], agents
 
 
+def backend_model() -> str:
+    """Larger model the served LLM can hand tool use to (Baseten `x_delegation`), or ""."""
+    return os.environ.get("REALTIME_BACKEND_MODEL", "").strip()
+
+
+class DelegatingRealtimeModel(OpenAIRealtimeWebSocketModel):
+    """Adds the vendor's session fields, which the SDK cannot express, to each `session.update`
+    that sets an agent up (not the tracing-only one the SDK sends next).
+
+    Either model can call a tool. The backend speaks on its own once it has the result; the
+    served model waits for `response.create`. Only the served model's responses carry usage,
+    and its `response.done` can land before or after the tool result goes out."""
+
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._awaiting_result: set[str] = set()  # served-model calls, result not sent yet
+        self._awaiting_done: set[str] = set()  # results sent before their response.done
+
+    async def _send_raw_message(self, event: Any) -> None:
+        if event.type != "session.update":
+            return await super()._send_raw_message(event)
+        assert self._websocket is not None, "Not connected"
+        payload = event.model_dump(mode="json", exclude_unset=True)
+        if "instructions" in payload["session"]:
+            with_backend(payload["session"])
+        await self._websocket.send(json.dumps(payload))
+
+    async def _send_tool_output(self, event: Any) -> None:
+        call_id = event.tool_call.call_id
+        ask = call_id in self._awaiting_result
+        self._awaiting_result.discard(call_id)
+        if not ask:
+            self._awaiting_done.add(call_id)
+        await super()._send_tool_output(dataclasses.replace(event, start_response=ask))
+
+    async def _handle_ws_event(self, event: dict[str, Any]) -> None:
+        await super()._handle_ws_event(event)
+        if event.get("type") != "response.done":
+            return
+        response = event.get("response") or {}
+        calls = {
+            i.get("call_id") for i in response.get("output") or [] if i.get("type") == "function_call"
+        }
+        answered = calls & self._awaiting_done
+        self._awaiting_done -= calls
+        if response.get("usage"):
+            self._awaiting_result |= calls - answered
+            if answered:
+                await self.send_event(
+                    RealtimeModelSendRawMessage(message={"type": "response.create"})
+                )
+
+
+def with_backend(session: dict[str, Any]) -> None:
+    session.update(
+        temperature=0.0,
+        max_output_tokens=1024,
+        chat_template_kwargs={"enable_thinking": False},
+        x_backchannel=False,
+        x_delegation={
+            "model": backend_model(),
+            "api_key": os.environ.get(os.environ.get("REALTIME_API_KEY_ENV", ""), ""),
+            "reasoning_effort": os.environ.get("REALTIME_BACKEND_EFFORT") or "medium",
+            "max_tokens": int(os.environ.get("REALTIME_BACKEND_MAX_TOKENS") or 4096),
+        },
+    )
+    audio_in = (session.get("audio") or {}).get("input")
+    if audio_in:
+        audio_in["transcription"] = {"model": "default"}
+        if audio_in.get("turn_detection"):
+            audio_in["turn_detection"]["prefix_padding_ms"] = 300
+
+
 def build_from_blueprint(industry_dir: str | Path, model: str) -> RealtimeRunner:
     start, _ = build_agents(industry_dir)
     industry_name = Path(industry_path(industry_dir)).name
@@ -259,6 +339,7 @@ def build_from_blueprint(industry_dir: str | Path, model: str) -> RealtimeRunner
     workflow = f"mivas {industry_name} {model}".replace(".", "-").replace("/", " ")
     return RealtimeRunner(
         starting_agent=start,
+        model=DelegatingRealtimeModel() if backend_model() else None,
         config={
             "model_settings": {
                 "model_name": model,

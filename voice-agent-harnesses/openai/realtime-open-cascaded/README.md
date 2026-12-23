@@ -10,7 +10,14 @@ An STT / LLM / TTS cascade built only from open-weights models:
 
 The whole cascade is served by Baseten behind one OpenAI Realtime-compatible WebSocket, so this
 runtime reuses the shared `openai/` harness (soft handoff via `session.update`) and only
-repoints it. The optional GLM backend (`x_delegation`) is left off.
+repoints it. The bare runtime leaves the optional GLM backend (`x_delegation`) off.
+
+| Variant | Backend |
+|---|---|
+| `@glm` | GLM-5.3-Fast, reasoning effort medium, 4,096 max tokens |
+
+Either model can call a tool. The backend continues by itself after the result; when the served
+model called it, the harness sends `response.create`. Only the served model's responses carry usage.
 
 ```bash
 uv run python run.py --harness openai/realtime-open-cascaded --industry control-industry --check
