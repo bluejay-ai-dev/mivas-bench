@@ -210,5 +210,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    test_vendor_side_delegation_is_on_the_span()
     test_repeated_tool_calls_keep_request_output_pairs()
     main()
