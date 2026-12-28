@@ -210,6 +210,10 @@
         "caller_id": "c_new",
         "reason_code": "conflict_review"
       }
+    ],
+    "no_extras": [
+      "intake_notes",
+      "documents"
     ]
   }
 }

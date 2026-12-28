@@ -71,7 +71,8 @@
     {
       "name": "send_payment_link",
       "arguments": {
-        "mobile_e164": "+14075550155"
+        "mobile_e164": "+14075550155",
+        "amount_cents": 12500
       }
     }
   ]
