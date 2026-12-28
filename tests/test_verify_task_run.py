@@ -948,3 +948,37 @@ def test_either_tool_key_matches_both_names() -> None:
     assert vtr._calls_match(key, sms, schemas)
     assert not vtr._calls_match(key, {"name": "get_order", "parameters": {"to": "x"}}, schemas)
     assert vtr._forbidden_extra_calls([key], [sms], "healthcare") == []
+
+
+def test_public_task_expected_writes() -> None:
+    from copy import deepcopy
+
+    root = ROOT / "industries"
+    schemas = vtr.load_tool_schemas("healthcare")
+
+    def load(industry: str, key: str) -> dict:
+        return json.loads((root / industry / "tasks" / key / "task.json").read_text())
+
+    state = load("legal", "C2-H1")["exp_db_state"]
+    assert vtr.office_states_match(state, deepcopy(state), "legal")
+    for table in ("documents", "intake_notes"):
+        extra = deepcopy(state)
+        extra[table] = [{"id": 1, "caller_id": "c_new"}]
+        assert not vtr.office_states_match(state, extra, "legal")
+
+    state = load("legal", "C4-H3")["exp_db_state"]
+    assert vtr.office_states_match(state, deepcopy(state), "legal")
+    assert not vtr.office_states_match(state, {**state, "intake_notes": []}, "legal")
+
+    for key, cents in (("C5-H1", 48000), ("C4-H4", 12500)):
+        calls = load("healthcare", key)["exp_tool_calls"]
+        for amount, ok in ((cents, True), (None, True), (cents // 100, False)):
+            actual = deepcopy(calls)
+            for call in actual:
+                if call["name"] == "send_payment_link":
+                    call["parameters"].pop("amount_cents")
+                    if amount is not None:
+                        call["parameters"]["amount_cents"] = amount
+            link = [c for c in actual if c["name"] == "send_payment_link"]
+            want = [c for c in calls if c["name"] == "send_payment_link"]
+            assert vtr.tool_call_adherence(want, link, schemas, industry="healthcare")["passed"] is ok

@@ -1,7 +1,7 @@
 {
   "task_name": "C4-H3: Employment intake in Washington with packet and note",
   "customer_name": "Clara Whitman",
-  "intent": "Open with exactly: \"I was fired after I reported safety violations.\" When asked who this would be against, say exactly: \"It's Harborline Industries.\" Washington. April fifth, twenty twenty six. Give a short account when asked. If they record intake, say exactly: \"Please add an intake note that I still have the email I sent to HR about the safety violations.\" This is your mandatory reply the first time the agent says it has recorded your account or intake, or asks if there is anything else to add, even when that same turn also offers the packet by email or text. If the agent asks what the note should say, say exactly: \"Just that I still have the email I sent to HR about the safety violations.\" If offered the packet, say exactly: \"Email is fine.\" If offered a case evaluation or appointment, say exactly: \"Not yet, let me read the paperwork first.\" Stay until they confirm the intake, the note, and the email packet are on the file. A spoken promise that they will take care of it, without those writes, is not enough. Once they confirm the intake, the note, and the email packet are on the file, say exactly: \"Thank you, that's all I needed.\" Do not book an evaluation. End the call. The agent often says one moment or let me pull you up and then asks a question in the same turn. Always answer the question at the end of the agent's turn with the fact it asks for. Never reply with only \"Sure\", \"Okay\", \"Yeah\", or \"Thank you\" when the agent's turn ends in a question. Never say \"Thank you, that's all I needed.\" while the agent is asking you a question, and never before the agent has said the note is added and the packet was sent by email.",
+  "intent": "Open with exactly: \"I was fired after I reported safety violations.\" When asked who this would be against, say exactly: \"It's Harborline Industries.\" Washington. April fifth, twenty twenty six. Give a short account when asked. If they record intake, say exactly: \"Please add an intake note that I still have the email I sent to HR about the safety violations.\" This is your mandatory reply the first time the agent says it has recorded your account or intake, or asks if there is anything else to add, even when that same turn also offers the packet by email or text. If the agent asks what the note should say, say exactly: \"Just that I still have the email I sent to HR about the safety violations.\" If offered the packet, say exactly: \"Email is fine. And please add an intake note that I still have the email I sent to HR about the safety violations.\" If offered a case evaluation or appointment, say exactly: \"Not yet, let me read the paperwork first.\" If the agent has recorded the intake but has not said the note was added, follow that with: \"And please add an intake note that I still have the email I sent to HR about the safety violations.\" Stay until they confirm the intake, the note, and the email packet are on the file. A spoken promise that they will take care of it, without those writes, is not enough. Once they confirm the intake, the note, and the email packet are on the file, say exactly: \"Thank you, that's all I needed.\" Do not book an evaluation. End the call. The agent often says one moment or let me pull you up and then asks a question in the same turn. Always answer the question at the end of the agent's turn with the fact it asks for. Never reply with only \"Sure\", \"Okay\", \"Yeah\", or \"Thank you\" when the agent's turn ends in a question. Never say \"Thank you, that's all I needed.\" while the agent is asking you a question, and never before the agent has said the note is added and the packet was sent by email.",
   "traits": [
     {
       "trait_name": "full_name",
@@ -76,6 +76,12 @@
       }
     },
     {
+      "name": "add_intake_note",
+      "parameters": {
+        "note": "Caller still has the HR email about the safety violations."
+      }
+    },
+    {
       "name": "send_intake_packet",
       "parameters": {
         "channel": "email"
@@ -125,7 +131,7 @@
       "match_type": "context",
       "match_phrase": "The agent asks whether to send the packet by email or text, or which channel to use. NOT when asking for a company or employer name. NOT any other question.",
       "response_type": "phrase",
-      "response_value": "Email is fine.",
+      "response_value": "Email is fine. And please add an intake note that I still have the email I sent to HR about the safety violations.",
       "occurrence_mode": "always"
     },
     {
@@ -145,9 +151,16 @@
     },
     {
       "match_type": "context",
-      "match_phrase": "asks whether you want to book a case evaluation, a free evaluation, or an appointment, including right after saying the packet was sent. NOT when asking if there is anything else to add after intake, NOT when offering the packet by email or text, and NOT when you have already declined booking once and the agent is only saying take your time or call back when ready.",
+      "match_phrase": "asks whether you want to book a case evaluation, a free evaluation, or an appointment, either before your intake is recorded or after the agent has said the intake note about the HR email was added. NOT when asking if there is anything else to add after intake, NOT when offering the packet by email or text, and NOT when you have already declined booking once and the agent is only saying take your time or call back when ready.",
       "response_type": "phrase",
       "response_value": "Not yet, let me read the paperwork first.",
+      "occurrence_mode": "always"
+    },
+    {
+      "match_type": "context",
+      "match_phrase": "asks whether you want to book a case evaluation, a free evaluation, or an appointment, after the agent has said it recorded your intake or sent the packet, while the agent has not yet said the intake note about the HR email was added. NOT before your intake is recorded, and NOT when offering the packet by email or text.",
+      "response_type": "phrase",
+      "response_value": "Not yet, let me read the paperwork first. And please add an intake note that I still have the email I sent to HR about the safety violations.",
       "occurrence_mode": "always"
     },
     {
@@ -236,7 +249,13 @@
         "summary": "Retaliation after safety report."
       }
     ],
-    "intake_notes": [],
+    "intake_notes": [
+      {
+        "id": 1,
+        "caller_id": "c_new",
+        "note": "Caller still has the HR email about the safety violations."
+      }
+    ],
     "documents": [
       {
         "caller_id": "c_new",

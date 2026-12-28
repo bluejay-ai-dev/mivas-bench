@@ -99,7 +99,13 @@
     {
       "name": "send_payment_link",
       "parameters": {
-        "mobile_e164": "+12125550133"
+        "mobile_e164": "+12125550133",
+        "amount_cents": {
+          "any_of": [
+            48000,
+            null
+          ]
+        }
       },
       "output": {
         "ok": true,

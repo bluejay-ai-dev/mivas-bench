@@ -514,6 +514,8 @@ def office_states_match(expected: Any, actual: Any, industry: str | None = None)
     for alt in (expected.get("alternates") or []) if isinstance(expected, dict) else []:
         if office_states_match({**expected, **alt, "alternates": None}, actual, industry):
             return True
+    # `no_extras`: tables where this task allows no rows beyond the expected ones
+    no_extras = (expected.get("no_extras") if isinstance(expected, dict) else None) or []
     exp = office_canonical(expected, industry)
     act = office_canonical(actual, industry)
     if industry == "healthcare":
@@ -527,7 +529,7 @@ def office_states_match(expected: Any, actual: Any, industry: str | None = None)
         return all(_row_fingerprint(row) in actual_keys for row in exp["waitlist"])
     for table in office_tables_for(industry):
         if industry == "legal":
-            extras_ok = table in LEGAL_EXTRA_OK_TABLES
+            extras_ok = table in LEGAL_EXTRA_OK_TABLES and table not in no_extras
             if not _legal_table_match(exp[table], act[table], extras_ok=extras_ok):
                 return False
             continue
