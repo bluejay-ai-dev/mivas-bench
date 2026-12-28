@@ -1,0 +1,43 @@
+dataset/README.md
+  s_45e7aa3ec43441::t_98abe9cd3e91d0 18,51
+dataset/customer-support/tasks.jsonl
+  s_45e7aa3ec43441::t_1098cd4f87cd6f 1-3
+dataset/healthcare/tasks.jsonl
+  s_45e7aa3ec43441::t_62e94256d8915b 1-3
+dataset/legal/tasks.jsonl
+  s_45e7aa3ec43441::t_f8da977d4cc65d 1-3
+industries/healthcare/tasks/C4-H4/solution/oracle.json
+  s_45e7aa3ec43441::t_b192a2fc212c47 74-75
+industries/healthcare/tasks/C4-H4/task.json
+  s_45e7aa3ec43441::t_7714bc31e609bb 121-127
+industries/healthcare/tasks/C5-H1/solution/oracle.json
+  s_45e7aa3ec43441::t_0b337e41d3ccca 52-53
+industries/healthcare/tasks/C5-H1/task.json
+  s_45e7aa3ec43441::t_fcbc551a047c50 102-108
+industries/legal/tasks/C2-H1/task.json
+  s_45e7aa3ec43441::t_a54314662752b6 213-216
+industries/legal/tasks/C4-H3/solution/oracle.json
+  s_45e7aa3ec43441::t_d318fc8679c814 62-67
+industries/legal/tasks/C4-H3/task.json
+  s_45e7aa3ec43441::t_52f66fc370267f 4,78-83,134,154,159-165,252-258
+tests/test_verify_task_run.py
+  s_45e7aa3ec43441::t_f6f962eec856ee 951-984
+verifiers/verify_task_run.py
+  s_45e7aa3ec43441::t_0cccd8d7017ea2 517-518,532
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f193a445c8681c27b94823e842071a5d1451978",
+  "prompts": {},
+  "sessions": {
+    "s_45e7aa3ec43441": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ffb1cfe-6ccb-4f0d-b308-1a59272e0cea",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "farazmsiddiqi <farazs27@gmail.com>"
+    }
+  }
+}
