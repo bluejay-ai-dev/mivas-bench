@@ -310,7 +310,7 @@ _NUM_WORDS.update({w: 10 * i for i, w in enumerate("twenty thirty forty fifty si
 
 
 def _words_number(text: str) -> int | None:
-    """'three hundred ninety nine' -> 399; None if any word is not a number word."""
+    """'three hundred ninety nine' or '399' -> 399; None if any word is not a number."""
     total = current = 0
     words = [w for w in re.split(r"[\s-]+", text) if w and w != "and"]
     if not words:
@@ -318,6 +318,8 @@ def _words_number(text: str) -> int | None:
     for w in words:
         if w in _NUM_WORDS:
             current += _NUM_WORDS[w]
+        elif w.isdigit():
+            current += int(w)
         elif w == "hundred":
             current = (current or 1) * 100
         elif w == "thousand":
@@ -329,8 +331,9 @@ def _words_number(text: str) -> int | None:
 
 
 def _words_amount(text: str) -> float | None:
-    """'three hundred ninety nine dollars and ninety nine cents' -> 399.99 (amount spoken as words)."""
-    text = re.sub(r"[^a-z\s-]", " ", text.casefold())
+    """'three hundred ninety nine dollars and ninety nine cents' or '399 dollars and 99 cents' -> 399.99."""
+    text = re.sub(r"(?<=\d),(?=\d)", "", text.casefold())
+    text = re.sub(r"[^a-z0-9.\s-]|\.(?!\d)|(?<!\d)\.", " ", text)
     m = re.fullmatch(r"\s*(.*?)\s*dollars?(?:\s+and)?(?:\s+(.*?)\s*cents?)?\s*", text)
     if not m:
         return None
@@ -344,10 +347,12 @@ def _words_amount(text: str) -> float | None:
 def _canon_amount(value: str) -> str:
     """'$399.99' / '399.99 dollars' / '399.99' / 'three hundred ninety nine dollars and
     ninety nine cents' are one amount the caller stated."""
+    spoken = _words_amount(value)
+    if spoken is not None:
+        return f"{spoken:.2f}"
     m = re.search(r"\d[\d,]*(?:\.\d+)?", value)
     if not m:
-        spoken = _words_amount(value)
-        return f"{spoken:.2f}" if spoken is not None else value.strip().casefold()
+        return value.strip().casefold()
     return f"{float(m.group(0).replace(',', '')):.2f}"
 
 
